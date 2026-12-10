@@ -1,9 +1,11 @@
 {
   "name": "diagnostico-ativo-software-render",
   "private": true,
-  "description": "Dependências do render-docx.js (HTML da skill -> .docx no visual BRQ)",
+  "description": "Dependências do render-docx.js (HTML -> .docx) e do render-pptx.js (slides HTML -> .pptx) no visual BRQ",
   "dependencies": {
     "docx": "^9.16.2",
-    "node-html-parser": "^9.0.17"
+    "node-html-parser": "^9.0.17",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^26.1.0"
   }
 }

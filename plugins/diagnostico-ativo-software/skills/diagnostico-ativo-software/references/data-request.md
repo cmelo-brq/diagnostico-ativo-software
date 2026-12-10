@@ -1,6 +1,6 @@
 # Data Request de referência (32 itens)
 
-A skill **não gera** o DR: ela confere o DR recebido contra esta lista. A planilha do usuário costuma ter as colunas ID, Dimensão, Item solicitado, Prioridade (Alta/Média/Baixa), Status (Não solicitado, Solicitado, Parcial, Recebido, Bloqueado), O que revela, Enviado, Responsável, Solicitado em, Recebido em, Observações, e às vezes Resposta recebida e Origem. Leia todas as colunas e todas as abas.
+A skill **não preenche** o DR: ela entrega o modelo em branco quando não há DR, confere o DR recebido contra esta lista e cobra o que falta. A planilha do usuário costuma ter as colunas ID, Dimensão, Item solicitado, Prioridade (Alta/Média/Baixa), Status (Não solicitado, Solicitado, Parcial, Recebido, Bloqueado), O que revela, Enviado, Responsável, Solicitado em, Recebido em, Observações, e às vezes Resposta recebida e Origem. Leia todas as colunas e todas as abas.
 
 ## Como tratar cada item
 
@@ -50,6 +50,37 @@ A skill **não gera** o DR: ela confere o DR recebido contra esta lista. A plani
 | DR-32 | Insumos de roadmap | Roadmap do produto e calendário do negócio | Conflitos com a absorção | P4, P5 |
 
 P1 qualidade · P2 conexão · P3 absorção e esforço · P4 alterar · P5 vale a pena.
+
+## Mínimo, essencial e recomendado
+
+O modelo em branco (`assets/modelo-data-request.xlsx`) traz a coluna **Nível**. Mínimo para começar, mas quanto mais dados, melhor:
+
+| Nível | Itens | Sem eles |
+|---|---|---|
+| **Mínimo** | DR-01 (código com histórico Git), DR-29 (padrões e plataforma-alvo do adquirente) | O diagnóstico não começa: sem código não há evidência; sem destino não há como medir encaixe |
+| **Essencial** | DR-02, 03, 04, 06, 07, 08, 09, 10, 12, 15, 17, 24, 26, 27, 28, 32 | A resposta sai, mas com **baixa confiança** e a lacuna em destaque |
+| **Recomendado** | DR-05, 11, 13, 14, 16, 18, 19, 20, 21, 22, 23, 25, 30, 31 | Melhora a precisão; a skill mede parte disso no código |
+
+O que cada entregável mais precisa (além dos Mínimos):
+
+| Entregável | Itens que mais pesam |
+|---|---|
+| Parecer executivo | DR-15, 17, 26, 28, 32 (qualidade, entrega, time, requisitos, agenda) |
+| Relatório técnico | DR-02, 03, 04, 07, 10, 12, 24, 27 (arquitetura, dados, integrações, segurança) |
+| Apresentação | Os mesmos do parecer |
+| Relatório de transição | DR-04, 06, 07, 08, 09, 12, 27, 28, 32 (infra atual, ambientes, dados e volume, LGPD, integrações, RNF com RTO/RPO, janelas do negócio) |
+
+## Como cobrar o que falta
+
+Quando o DR chega incompleto, a skill prepara a segunda rodada em `cobranca-dr.md` (arquivo de trabalho):
+
+1. **Ordem por impacto.** Mínimos primeiro, depois Essenciais, depois Recomendados. Dentro do nível, os que alimentam mais perguntas e entregáveis vêm antes.
+2. **Uma pergunta por item, fechada.** Diga o que se quer e em que formato. Ruim: "Mandem a documentação de infra". Bom: "DR-04: enviem os Dockerfiles e os arquivos de deploy usados em produção (Terraform, Helm ou scripts), ou confirmem que não existem."
+3. **Por que importa, em uma linha.** "Sem isso, o relatório de transição não consegue dizer quantas peças sobem em produção."
+4. **Parcial e contradição também se cobram.** Item parcial: peça só o que faltou. Resposta que o código contradiz: mostre a divergência e peça confirmação.
+5. **Nunca sugira a resposta.** A pergunta não traz o valor esperado (nada de "confirmem que são 16 migrations").
+
+Formato de cada linha: `DR-XX · Nível · Pergunta · Formato esperado · O que destrava`.
 
 ## Origem no anexo do técnico
 

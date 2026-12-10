@@ -34,6 +34,8 @@ Os HTMLs ficam na pasta de trabalho e referenciam `brq-report.css` / `brq-slides
 
 Chips de nível: Baixo = `good`, Médio = `warn`, Alto = `danger`. Para riscos, invertido no sentido de gravidade: probabilidade/impacto Alto = `danger`, Médio/Média = `warn`, Baixo/Baixa = `good`.
 
+Tabelas: não use `rowspan` (o conversor para Word só aceita `colspan`); repita o texto na linha seguinte quando precisar.
+
 Diagrama em arquivo separado: escreva `diagrama-atual.svg.html` na pasta de trabalho e coloque no HTML `<!--DIAGRAM:diagrama-atual.svg.html-->` onde a figura deve entrar. O render substitui o marcador pelo conteúdo do arquivo. Também é possível pôr o `<svg>` direto no HTML, dentro de `<figure>`.
 
 ## Slides 16:9 (`brq-slides.css`)

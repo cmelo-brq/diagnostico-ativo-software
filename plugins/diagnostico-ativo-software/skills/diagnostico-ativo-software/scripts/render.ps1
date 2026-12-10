@@ -1,11 +1,11 @@
-<#
+﻿<#
 .SYNOPSIS
-  Gera os entregáveis do diagnóstico: relatórios em Word (.docx) e apresentação em PDF.
+  Gera os entregáveis do diagnóstico: relatórios em Word (.docx) e apresentação em PowerPoint (.pptx) e PDF.
 .DESCRIPTION
-  Lê executivo.html, tecnico.html e apresentacao.html de -WorkDir e troca cada marcador
+  Lê executivo.html, tecnico.html, transicao.html e apresentacao.html de -WorkDir e troca cada marcador
   <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo (na mesma pasta).
-  executivo e tecnico viram .docx com render-docx.js (Node.js; o navegador rasteriza capa
-  e diagramas). apresentacao vira PDF de slides com Edge ou Chrome headless.
+  executivo, tecnico e transicao viram .docx com render-docx.js (Node.js; o navegador rasteriza capa
+  e diagramas). apresentacao vira .pptx editável (render-pptx.js) e PDF de slides (Edge ou Chrome headless).
   Nenhum HTML é escrito em -OutDir.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts/render.ps1 -WorkDir C:\t\diag -OutDir C:\entrega -Asset "meu-sistema"
@@ -34,6 +34,7 @@ if (-not $Browser) {
 $docs = [ordered]@{
   'executivo'    = "1 - Parecer executivo - $Asset.docx"
   'tecnico'      = "2 - Relatorio tecnico - $Asset.docx"
+  'transicao'    = "4 - Relatorio de transicao - $Asset.docx"
   'apresentacao' = "3 - Apresentacao - $Asset.pdf"
 }
 
@@ -41,9 +42,9 @@ $build = Join-Path $env:TEMP ('diag-' + [guid]::NewGuid().ToString('N').Substrin
 New-Item -ItemType Directory -Force $build, $OutDir | Out-Null
 $OutDir = (Resolve-Path $OutDir).Path
 
-# Relatórios em Word: render-docx.js (Node). Instala as dependências na primeira execução.
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js não encontrado: é necessário para gerar os .docx.' }
-if (-not (Test-Path (Join-Path $PSScriptRoot 'node_modules\docx'))) {
+# Word e PowerPoint: render-docx.js e render-pptx.js (Node). Instala as dependências na primeira execução.
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js não encontrado: é necessário para gerar os .docx e o .pptx.' }
+if (-not ((Test-Path (Join-Path $PSScriptRoot 'node_modules\docx')) -and (Test-Path (Join-Path $PSScriptRoot 'node_modules\pptxgenjs')))) {
   Push-Location $PSScriptRoot; try { npm install --no-audit --no-fund --silent | Out-Null } finally { Pop-Location }
 }
 Copy-Item (Join-Path $assets '*.css'), (Join-Path $assets 'logo-brq.svg') $build
@@ -79,6 +80,13 @@ try {
                       '--virtual-time-budget=15000', "--print-to-pdf=`"$pdf`"", "`"$url`"")
     if (-not (Test-Path $pdf)) { throw "Falha ao gerar $(Split-Path $pdf -Leaf) (código $($p.ExitCode))." }
     if (-not $docs[$name].EndsWith('.docx')) { "$($docs[$name]): $([math]::Round((Get-Item $pdf).Length / 1KB)) KB" }
+    if ($name -eq 'apresentacao') {
+      $pptx = Join-Path $OutDir "3 - Apresentacao - $Asset.pptx"
+      if (Test-Path $pptx) { Remove-Item $pptx }
+      & node (Join-Path $PSScriptRoot 'render-pptx.js') $src $pptx --assets $assets --browser $Browser | Out-Null
+      if ($LASTEXITCODE -ne 0 -or -not (Test-Path $pptx)) { throw 'Falha ao gerar a apresentação em .pptx.' }
+      "3 - Apresentacao - $Asset.pptx: $([math]::Round((Get-Item $pptx).Length / 1KB)) KB"
+    }
   }
 } finally {
   Remove-Item -Recurse -Force $build -ErrorAction SilentlyContinue

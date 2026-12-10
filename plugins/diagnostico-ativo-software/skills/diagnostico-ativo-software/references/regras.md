@@ -33,8 +33,8 @@ Cada regra veio de uma correção do usuário durante a calibração. Siga todas
 
 ## Forma
 
-- Na pasta de entrega ficam só os dois .docx e o PDF da apresentação. HTML, diagramas, `fatos.md` e os PDFs de conferência ficam na pasta de trabalho.
+- Na pasta de entrega ficam só os três .docx e a apresentação (.pptx e .pdf). HTML, diagramas, `fatos.md` e os PDFs de conferência ficam na pasta de trabalho.
 - Não force quebras de página, exceto antes do anexo e do inventário; quebras forçadas deixam páginas meio vazias. Use `.keep` só em blocos pequenos.
 - Antes de entregar, leia os PDFs de conferência e o da apresentação página por página.
-- Nomes dos arquivos: `1 - Parecer executivo - <ativo>.docx`, `2 - Relatorio tecnico - <ativo>.docx`, `3 - Apresentacao - <ativo>.pdf`.
+- Nomes dos arquivos: `1 - Parecer executivo - <ativo>.docx`, `2 - Relatorio tecnico - <ativo>.docx`, `3 - Apresentacao - <ativo>.pptx` e `.pdf`, `4 - Relatorio de transicao - <ativo>.docx`.
 - Fonte: Inter (Google Fonts, precisa de internet no render; sem internet cai para a fonte do sistema). A fonte Aspekta do design system BRQ não é embutida, porque a licença dela não foi confirmada.

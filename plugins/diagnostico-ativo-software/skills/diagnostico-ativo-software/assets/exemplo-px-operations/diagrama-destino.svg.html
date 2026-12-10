@@ -1,0 +1,79 @@
+<figure>
+<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" font-size="13" role="img" aria-label="Arquitetura de destino do px-operations na AWS">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d8d8d"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ee7c38"/></marker>
+  </defs>
+  <g fill="#fff" stroke="#b8b8b8" stroke-width="1.25">
+    <rect x="24" y="16" width="224" height="56" rx="8"/>
+    <rect x="268" y="16" width="224" height="56" rx="8"/>
+    <rect x="512" y="16" width="224" height="56" rx="8"/>
+    <rect x="24" y="104" width="224" height="56" rx="8"/>
+    <rect x="268" y="104" width="224" height="56" rx="8"/>
+  </g>
+  <rect x="24" y="192" width="712" height="144" rx="8" fill="#f2eafa" stroke="#7f2ec9" stroke-width="2"/>
+  <g fill="#fff" stroke="#b8b8b8" stroke-width="1.25">
+    <rect x="40" y="228" width="158" height="72" rx="8"/>
+    <rect x="214" y="228" width="158" height="72" rx="8"/>
+    <rect x="388" y="228" width="158" height="72" rx="8"/>
+    <rect x="562" y="228" width="158" height="72" rx="8"/>
+    <rect x="24" y="368" width="164" height="72" rx="8"/>
+    <rect x="384" y="368" width="164" height="72" rx="8"/>
+    <rect x="564" y="368" width="164" height="72" rx="8"/>
+  </g>
+  <rect x="204" y="368" width="164" height="72" rx="8" fill="#fff" stroke="#ee7c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g fill="none" stroke="#8d8d8d" stroke-width="1.25">
+    <path d="M136 72V102" marker-end="url(#b)"/>
+    <path d="M380 72V102" marker-end="url(#b)"/>
+    <path d="M248 132H266" marker-end="url(#b)"/>
+    <path d="M492 132H624V74" marker-end="url(#b)"/>
+    <path d="M380 160V176H119V226" marker-end="url(#b)"/>
+    <path d="M106 300V366" marker-end="url(#b)"/>
+    <path d="M467 300V366" marker-end="url(#b)"/>
+    <path d="M646 300V366" marker-end="url(#b)"/>
+  </g>
+  <path d="M170 300V352H286V366" fill="none" stroke="#ee7c38" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#o)"/>
+  <g text-anchor="middle" fill="#121212" font-weight="600">
+    <text x="136" y="40">Colaborador</text>
+    <text x="380" y="40">Cliente do projeto</text>
+    <text x="624" y="40">Microsoft Entra ID</text>
+    <text x="136" y="128">CloudFront + S3</text>
+    <text x="380" y="128">Amazon API Gateway</text>
+    <text x="119" y="252">API px-operations</text>
+    <text x="293" y="252">Job de migrations</text>
+    <text x="467" y="252">Coletor ADOT</text>
+    <text x="641" y="252">External Secrets</text>
+    <text x="106" y="392">RDS PostgreSQL</text>
+    <text x="286" y="392">RH e CRM</text>
+    <text x="466" y="392">CloudWatch e X-Ray</text>
+    <text x="646" y="392">Secrets Manager</text>
+  </g>
+  <text x="720" y="216" text-anchor="end" fill="#7f2ec9" font-weight="600">Cluster EKS existente · namespace px-operations · Helm</text>
+  <g text-anchor="middle" fill="#626262" font-size="11.5">
+    <text x="136" y="60">Navegador, login MSAL</text>
+    <text x="380" y="60">Formulário NPS, sem login</text>
+    <text x="624" y="60">Emite e assina os tokens</text>
+    <text x="136" y="148">Estáticos e CSP; /api ao gateway</text>
+    <text x="380" y="148">OpenAPI, autorizador JWT, throttling</text>
+    <text x="119" y="272">Deployment, 2 réplicas</text><text x="119" y="288">probes live e ready</text>
+    <text x="293" y="272">Hook do Helm</text><text x="293" y="288">8 migrations EF Core</text>
+    <text x="467" y="272">Traces e métricas</text><text x="467" y="288">OTLP</text>
+    <text x="641" y="272">Connection string</text><text x="641" y="288">e chaves</text>
+    <text x="106" y="412">sa-east-1, TLS</text><text x="106" y="428">backups automáticos</text>
+    <text x="286" y="412">Cadastros oficiais</text><text x="286" y="428">a integrar</text>
+    <text x="466" y="412">Painéis e alertas</text><text x="466" y="428">a criar</text>
+    <text x="646" y="412">Rotação gerenciada</text><text x="646" y="428">pela AWS</text>
+  </g>
+  <g fill="#626262" font-size="11.5">
+    
+    <text x="560" y="124" text-anchor="middle">JWKS</text>
+  </g>
+  <g font-size="11.5">
+    <rect x="24" y="464" width="14" height="10" rx="2" fill="#f2eafa" stroke="#7f2ec9" stroke-width="1.5"/>
+    <text x="46" y="473" fill="#626262">Cluster da casa</text>
+    <rect x="170" y="464" width="14" height="10" rx="2" fill="#fff" stroke="#ee7c38" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="192" y="473" fill="#626262">Integração a construir</text>
+  </g>
+</svg>
+<figcaption>To-be proposto. Premissas não confirmadas: RDS, Secrets Manager com External Secrets, ADOT e Helm como padrão da casa (DR-29).</figcaption>
+</figure>

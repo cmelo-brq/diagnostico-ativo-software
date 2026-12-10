@@ -58,6 +58,26 @@ Use `brq-slides.css`. Título de cada slide = conclusão.
 9. Decisão: riscos e condições.
 10. Base do diagnóstico (escuro): barra `.stack` com a origem dos DRs e o que falta para a versão definitiva.
 
+O mesmo HTML vira `.pptx` editável (`render-pptx.js`: textos em Arial como caixas de texto, formas nativas, logo e diagramas como imagem) e `.pdf`. Por isso, nos slides, use só as classes de `brq-slides.css`; estilo inline novo, gradientes, transformações e pseudo-elementos próprios não passam para o PowerPoint.
+
+## 4. Relatório de transição (`transicao.html`, A4, ~15 páginas)
+
+Para quem vai executar a absorção. Parte do diagnóstico (as-is do técnico, frentes de esforço, condições) e responde **como** sair do estado atual para o de destino. Fases são ordenadas por marco de saída, nunca por data.
+
+1. **Capa** com doc-type "Relatório de transição" e base ("N data requests · as-is, to-be e fases").
+2. **Veredito** em uma frase (ex.: "Cinco fases, do ambiente atual ao ecossistema do adquirente, sem big bang") e **KPIs**: número de fases, número de entregas, esforço total.
+3. **A transição em uma página** (`h2.no-num`): tabela fase × objetivo × entregas × marco de saída × esforço, linha `tr.total` e a escala de esforço logo abaixo.
+4. **01 Ponto de partida (as-is):** diagrama atual; tabela de componentes de hoje com origem (DR ou arquivo); integrações de hoje (incluindo as que não usam API, DR-27); números de partida (volume, ambientes).
+5. **02 Ponto de chegada (to-be):** diagrama de destino; **decisões do to-be** em formato ADR curto (decisão, base: premissa, DR-29 ou exceção); **catálogo de integrações do to-be** (o que vira API, evento ou permanece); requisitos não funcionais que o to-be atende (DR-28) ou lacuna.
+6. **03 Do as-is ao to-be: o que muda:** tabela componente a componente com ação (Manter / Reconfigurar / Construir / Aposentar) e esforço; um contador por ação no texto.
+7. **04 Estratégia de transição:** diagrama das fases (linha do tempo **sem datas**, com trilhas "onde roda produção" e o ponto de virada); princípios (sem big bang, retorno possível em cada fase, dados validados antes da virada etc.); tabela "Onde cada coisa roda em cada fase".
+8. **Uma seção por fase** (`h2.no-num`, "Fase N · Nome"): objetivo em uma frase; tabela de entregas (nº, entrega, dono por papel, esforço, DR de origem); `.two-col` com "Para começar" e "Para terminar" em `ul.check` (critérios de entrada e saída verificáveis); `.callout` "Risco e retorno" (o que pode dar errado e como voltar). A fase de virada traz um **roteiro passo a passo** (`ol`).
+9. **Riscos da transição:** tabela risco × fase × mitigação × sinal de alerta.
+10. **Lacunas e premissas:** o que falta no DR para fechar a transição (DR-04, 06, 07, 08, 09, 12, 27, 28, 32), com o impacto em cada fase.
+11. **Como ler** (`.callout`): escala de esforço, papel de premissa × fato, e que fases não têm datas de propósito.
+
+Esforço total da transição pela mesma regra do técnico: todas as fases Baixo → Baixo; no máximo uma Alto e o resto até Médio → Médio; duas ou mais Alto → Alto.
+
 ## Diagramas
 
 SVG inline, `viewBox="0 0 760 500"`, fonte Inter. Estilo:

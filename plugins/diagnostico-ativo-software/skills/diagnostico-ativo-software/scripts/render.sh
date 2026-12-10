@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Gera os entregáveis do diagnóstico (macOS e Linux): relatórios em Word (.docx, via
-# render-docx.js e Node.js) e apresentação em PDF (Chrome/Chromium/Edge headless).
+# render-docx.js e Node.js) e apresentação em PowerPoint (.pptx, via render-pptx.js) e PDF
+# (Chrome/Chromium/Edge headless).
 # Uso: bash scripts/render.sh <pasta-de-trabalho> <pasta-de-saida> "<nome do ativo>"
 # Troca <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo e grava só os entregáveis na saída.
 set -euo pipefail
@@ -53,9 +54,16 @@ render_docx() {
 }
 
 # Relatórios em Word precisam de Node.js; dependências instaladas na primeira execução.
-command -v node >/dev/null 2>&1 || { echo "Node.js não encontrado: é necessário para gerar os .docx." >&2; exit 1; }
-[ -d "$HERE/scripts/node_modules/docx" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund --silent >/dev/null)
+command -v node >/dev/null 2>&1 || { echo "Node.js não encontrado: é necessário para gerar os .docx e o .pptx." >&2; exit 1; }
+{ [ -d "$HERE/scripts/node_modules/docx" ] && [ -d "$HERE/scripts/node_modules/pptxgenjs" ]; } || (cd "$HERE/scripts" && npm install --no-audit --no-fund --silent >/dev/null)
 
 render_docx executivo "1 - Parecer executivo - $ASSET.docx"
 render_docx tecnico   "2 - Relatorio tecnico - $ASSET.docx"
+render_docx transicao "4 - Relatorio de transicao - $ASSET.docx"
 render apresentacao   "3 - Apresentacao - $ASSET.pdf"
+if [ -f "$WORK/apresentacao.html" ]; then
+  rm -f "$OUT/3 - Apresentacao - $ASSET.pptx"
+  node "$HERE/scripts/render-pptx.js" "$WORK/apresentacao.html" "$OUT/3 - Apresentacao - $ASSET.pptx" --assets "$ASSETS" --browser "$(command -v "$BROWSER" || echo "$BROWSER")" >/dev/null
+  [ -f "$OUT/3 - Apresentacao - $ASSET.pptx" ] || { echo "Falha ao gerar a apresentação em .pptx" >&2; exit 1; }
+  echo "3 - Apresentacao - $ASSET.pptx"
+fi
