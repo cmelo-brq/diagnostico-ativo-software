@@ -67,4 +67,4 @@ SVG inline, `viewBox="0 0 760 500"`, fonte Inter. Estilo:
 - setas cinza `#8d8d8d` com marcador; títulos `#121212` peso 600; subtítulos `#626262` 11,5 px;
 - legenda no rodapé do SVG e `figcaption` explicando a origem (reconstruído do código, ou proposta com premissas).
 
-Mantenha rótulos longe das setas e dos títulos de grupo, e confira no PDF se nada se sobrepõe.
+Mantenha rótulos longe das setas e dos títulos de grupo, e confira no PDF de conferência se nada se sobrepõe.

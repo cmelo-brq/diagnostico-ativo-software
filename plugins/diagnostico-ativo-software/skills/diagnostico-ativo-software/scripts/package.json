@@ -1,0 +1,9 @@
+{
+  "name": "diagnostico-ativo-software-render",
+  "private": true,
+  "description": "Dependências do render-docx.js (HTML da skill -> .docx no visual BRQ)",
+  "dependencies": {
+    "docx": "^9.16.2",
+    "node-html-parser": "^9.0.17"
+  }
+}

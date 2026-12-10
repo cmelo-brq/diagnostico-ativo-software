@@ -1,10 +1,11 @@
 <#
 .SYNOPSIS
-  Converte os HTMLs do diagnóstico em PDF com Edge ou Chrome headless.
+  Gera os entregáveis do diagnóstico: relatórios em Word (.docx) e apresentação em PDF.
 .DESCRIPTION
-  Lê executivo.html, tecnico.html e apresentacao.html de -WorkDir, troca cada marcador
-  <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo (na mesma pasta), copia o CSS e o logo
-  da skill para uma pasta temporária e grava os PDFs em -OutDir com os nomes finais.
+  Lê executivo.html, tecnico.html e apresentacao.html de -WorkDir e troca cada marcador
+  <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo (na mesma pasta).
+  executivo e tecnico viram .docx com render-docx.js (Node.js; o navegador rasteriza capa
+  e diagramas). apresentacao vira PDF de slides com Edge ou Chrome headless.
   Nenhum HTML é escrito em -OutDir.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts/render.ps1 -WorkDir C:\t\diag -OutDir C:\entrega -Asset "meu-sistema"
@@ -31,14 +32,20 @@ if (-not $Browser) {
 }
 
 $docs = [ordered]@{
-  'executivo'    = "1 - Parecer executivo - $Asset.pdf"
-  'tecnico'      = "2 - Relatorio tecnico - $Asset.pdf"
+  'executivo'    = "1 - Parecer executivo - $Asset.docx"
+  'tecnico'      = "2 - Relatorio tecnico - $Asset.docx"
   'apresentacao' = "3 - Apresentacao - $Asset.pdf"
 }
 
 $build = Join-Path $env:TEMP ('diag-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Force $build, $OutDir | Out-Null
 $OutDir = (Resolve-Path $OutDir).Path
+
+# Relatórios em Word: render-docx.js (Node). Instala as dependências na primeira execução.
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js não encontrado: é necessário para gerar os .docx.' }
+if (-not (Test-Path (Join-Path $PSScriptRoot 'node_modules\docx'))) {
+  Push-Location $PSScriptRoot; try { npm install --no-audit --no-fund --silent | Out-Null } finally { Pop-Location }
+}
 Copy-Item (Join-Path $assets '*.css'), (Join-Path $assets 'logo-brq.svg') $build
 $utf8 = New-Object Text.UTF8Encoding $false
 
@@ -46,6 +53,13 @@ try {
   foreach ($name in $docs.Keys) {
     $src = Join-Path $WorkDir "$name.html"
     if (-not (Test-Path $src)) { "pulado: $name.html não existe"; continue }
+    if ($docs[$name].EndsWith('.docx')) {
+      $out = Join-Path $OutDir $docs[$name]
+      if (Test-Path $out) { Remove-Item $out }
+      & node (Join-Path $PSScriptRoot 'render-docx.js') $src $out --assets $assets --browser $Browser | Out-Null
+      if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) { throw "Falha ao gerar $($docs[$name])." }
+      "$($docs[$name]): $([math]::Round((Get-Item $out).Length / 1KB)) KB"
+    }
     $html = [IO.File]::ReadAllText($src, [Text.Encoding]::UTF8)
     $html = [regex]::Replace($html, '<!--DIAGRAM:([^>]+?)-->', {
       param($m)
@@ -55,15 +69,16 @@ try {
     })
     $tmp = Join-Path $build "$name.html"
     [IO.File]::WriteAllText($tmp, $html, $utf8)
-    $pdf = Join-Path $OutDir $docs[$name]
+    # .docx: também imprime o HTML em PDF na pasta de trabalho, só para conferência visual
+    $pdf = if ($docs[$name].EndsWith('.docx')) { Join-Path (Resolve-Path $WorkDir) "conferencia-$name.pdf" } else { Join-Path $OutDir $docs[$name] }
     if (Test-Path $pdf) { Remove-Item $pdf }
     $url = 'file:///' + ($tmp -replace '\\', '/')
     $p = Start-Process -FilePath $Browser -Wait -PassThru -NoNewWindow `
       -RedirectStandardError (Join-Path $build "$name.log") `
       -ArgumentList @('--headless=new', '--disable-gpu', '--no-pdf-header-footer',
                       '--virtual-time-budget=15000', "--print-to-pdf=`"$pdf`"", "`"$url`"")
-    if (-not (Test-Path $pdf)) { throw "Falha ao gerar $($docs[$name]) (código $($p.ExitCode))." }
-    "$($docs[$name]): $([math]::Round((Get-Item $pdf).Length / 1KB)) KB"
+    if (-not (Test-Path $pdf)) { throw "Falha ao gerar $(Split-Path $pdf -Leaf) (código $($p.ExitCode))." }
+    if (-not $docs[$name].EndsWith('.docx')) { "$($docs[$name]): $([math]::Round((Get-Item $pdf).Length / 1KB)) KB" }
   }
 } finally {
   Remove-Item -Recurse -Force $build -ErrorAction SilentlyContinue

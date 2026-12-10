@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Converte os HTMLs do diagnóstico em PDF com Chrome/Chromium/Edge headless (macOS e Linux).
+# Gera os entregáveis do diagnóstico (macOS e Linux): relatórios em Word (.docx, via
+# render-docx.js e Node.js) e apresentação em PDF (Chrome/Chromium/Edge headless).
 # Uso: bash scripts/render.sh <pasta-de-trabalho> <pasta-de-saida> "<nome do ativo>"
-# Troca <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo e grava só os PDFs na saída.
+# Troca <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo e grava só os entregáveis na saída.
 set -euo pipefail
 
 WORK="$1"; OUT="$2"; ASSET="$3"
@@ -42,6 +43,19 @@ PY
   echo "$final"
 }
 
-render executivo    "1 - Parecer executivo - $ASSET.pdf"
-render tecnico      "2 - Relatorio tecnico - $ASSET.pdf"
-render apresentacao "3 - Apresentacao - $ASSET.pdf"
+render_docx() {
+  local name="$1" final="$2"
+  [ -f "$WORK/$name.html" ] || { echo "pulado: $name.html não existe"; return; }
+  rm -f "$OUT/$final"
+  node "$HERE/scripts/render-docx.js" "$WORK/$name.html" "$OUT/$final" --assets "$ASSETS" --browser "$(command -v "$BROWSER" || echo "$BROWSER")" >/dev/null
+  [ -f "$OUT/$final" ] || { echo "Falha ao gerar $final" >&2; exit 1; }
+  echo "$final"
+}
+
+# Relatórios em Word precisam de Node.js; dependências instaladas na primeira execução.
+command -v node >/dev/null 2>&1 || { echo "Node.js não encontrado: é necessário para gerar os .docx." >&2; exit 1; }
+[ -d "$HERE/scripts/node_modules/docx" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund --silent >/dev/null)
+
+render_docx executivo "1 - Parecer executivo - $ASSET.docx"
+render_docx tecnico   "2 - Relatorio tecnico - $ASSET.docx"
+render apresentacao   "3 - Apresentacao - $ASSET.pdf"

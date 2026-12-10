@@ -7,8 +7,8 @@
                     {
                         "name":  "diagnostico-ativo-software",
                         "source":  "./plugins/diagnostico-ativo-software",
-                        "description":  "Diagnóstico de ativo de software: Data Request + código viram parecer executivo, relatório técnico e apresentação em PDF (design system BRQ).",
-                        "version":  "1.0.0"
+                        "description":  "Diagnóstico de ativo de software: Data Request + código viram parecer executivo e relatório técnico em Word e apresentação em PDF (design system BRQ).",
+                        "version":  "1.1.0"
                     }
                 ]
 }
