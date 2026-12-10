@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diagnóstico px-operations · Relatório técnico</title>
+<link rel="stylesheet" href="brq-report.css">
+<style>
+@page { @top-right { content: "Diagnóstico px-operations · Relatório técnico"; } }
+figure { margin: 2mm 0 6mm; break-inside: avoid; }
+figure svg { width: 100%; height: auto; }
+figcaption { font-size: 8.5pt; color: #626262; margin-top: 2mm; } .answer, h3 { break-after: avoid; } tr { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <img class="logo" src="logo-brq.svg" alt="BRQ">
+  <div class="cover-main">
+    <p class="eyebrow">Diagnóstico de ativo de software</p>
+    <h1>px-operations</h1>
+    <p class="doc-type">Relatório técnico</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Data</dt><dd>10 dez 2026</dd></div>
+    <div><dt>Base</dt><dd>32 data requests · repositório main</dd></div>
+    <div><dt>Destino</dt><dd>AWS · EKS · API Gateway</dd></div>
+  </dl>
+  <div class="cover-bar"></div>
+</section>
+
+<section class="verdict">
+  <p class="label">Veredito técnico</p>
+  <p class="headline">Ativo sólido, absorção de complexidade média.</p>
+  <p>Monólito modular em Clean Architecture, com camadas verificadas por testes e contrato OpenAPI publicado. As lacunas estão na governança em volta do código: autorização, auditoria, CI/CD, residência de dados e acoplamento ao Google Cloud. Esforço de absorção: médio, concentrado na migração para a AWS.</p>
+</section>
+
+<h2 class="no-num">Respostas e evidências</h2>
+<table>
+  <thead><tr><th style="width:20%">Pergunta</th><th>Resposta técnica</th><th style="width:15%">Resultado</th><th style="width:17%">DRs</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Qualidade</strong></td><td>Clean Architecture com DDD, 437 testes, regras de engenharia escritas; sem CI, SCA inoperante, sem ADRs nem runbooks</td><td><span class="chip good">3,5 de 5</span></td><td class="dr">01 03 05 13–16 23 25</td></tr>
+    <tr><td><strong>2. Conexão</strong></td><td>OpenAPI 3 com 28 caminhos e 40 operações, importável no API Gateway; Entra ID; sem mensageria; dados mestres fixos no código</td><td><span class="chip warn">Média</span></td><td class="dr">02 07 10–12 24 27 29</td></tr>
+    <tr><td><strong>3. Absorção</strong></td><td>13 componentes avaliados: 7 de dificuldade baixa, 4 média e 2 alta; 12 entregas no plano</td><td><span class="chip warn">Esforço médio</span></td><td class="dr">04 06 08 09 17 20–22 26 28 31</td></tr>
+    <tr><td><strong>4. Alteração</strong></td><td>Camadas isoladas e testes de integração reais; sem homologação, sem versionamento de release, 12% de deploys revertidos</td><td><span class="chip warn">Baixa a média</span></td><td class="dr">13 15 17–19 26 30 32</td></tr>
+    <tr><td><strong>5. Vale a pena</strong></td><td>Replataformar e refatorar (TIME: Invest). Reescrita em Node com esforço alto</td><td><span class="chip good">Sim</span></td><td class="dr">28–32</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ INVENTÁRIO ============ -->
+<h2 class="no-num page-break">Inventário do ativo</h2>
+
+<h3>Estrutura da solução</h3>
+<p>Uma solução .NET 10 em um único repositório, com 6 projetos de produção e 5 de teste. Contagem de arquivos <code>.cs</code> e <code>.razor</code>, sem migrations.</p>
+<table>
+  <thead><tr><th style="width:30%">Projeto</th><th>Papel</th><th class="num" style="width:11%">Arquivos</th><th class="num" style="width:11%">Linhas</th></tr></thead>
+  <tbody>
+    <tr><td><code>PxOperations.Api</code></td><td>Host ASP.NET Core, controllers, autenticação, rate limit, OpenAPI</td><td class="num">46</td><td class="num">1.809</td></tr>
+    <tr><td><code>PxOperations.Application</code></td><td>Casos de uso, consultas, views e portas</td><td class="num">45</td><td class="num">1.012</td></tr>
+    <tr><td><code>PxOperations.Domain</code></td><td>Agregados, regras de negócio, value objects</td><td class="num">57</td><td class="num">1.205</td></tr>
+    <tr><td><code>PxOperations.Infrastructure</code></td><td>EF Core, Npgsql, repositórios, consultas SQL</td><td class="num">21</td><td class="num">1.826</td></tr>
+    <tr><td><code>PxOperations.BlazorWasm</code></td><td>Front-end Blazor WebAssembly, login MSAL, cliente NSwag</td><td class="num">86</td><td class="num">5.661</td></tr>
+    <tr><td><code>PxOperations.Ui</code></td><td>Biblioteca de componentes do design system</td><td class="num">27</td><td class="num">813</td></tr>
+    <tr class="total"><td>Produção</td><td></td><td class="num">282</td><td class="num">12.326</td></tr>
+    <tr><td><code>Domain.UnitTests</code></td><td>Invariantes de domínio (86 testes)</td><td class="num">9</td><td class="num">1.155</td></tr>
+    <tr><td><code>Api.IntegrationTests</code></td><td>Contrato dos endpoints com Postgres real via Testcontainers (116 testes)</td><td class="num">14</td><td class="num">2.454</td></tr>
+    <tr><td><code>ArchitectureTests</code></td><td>Regras de dependência entre camadas (12 testes)</td><td class="num">2</td><td class="num">178</td></tr>
+    <tr><td><code>BlazorWasm.Tests</code></td><td>Telas com bUnit (197 testes)</td><td class="num">38</td><td class="num">4.509</td></tr>
+    <tr><td><code>Ui.Tests</code></td><td>Componentes do design system com bUnit (26 testes)</td><td class="num">13</td><td class="num">790</td></tr>
+    <tr class="total"><td>Testes</td><td>437 métodos de teste</td><td class="num">76</td><td class="num">9.086</td></tr>
+  </tbody>
+</table>
+<p class="small muted">Proporção de 0,74 linha de teste por linha de produção. O <code>coverlet.collector</code> já está referenciado nos 5 projetos de teste: a cobertura pode ser medida sem ferramenta nova, mas não é publicada.</p>
+
+<h3>Arquitetura atual</h3>
+<!--DIAGRAM:diagrama-atual.svg.html-->
+
+<h3>Superfície da API</h3>
+<p>Rotas no padrão <code>/api/&lt;recurso-no-plural&gt;</code>, sem segmento de versão. Contrato exportado em <code>specs/openapi/PxOperations.Api.json</code>.</p>
+<table>
+  <thead><tr><th style="width:26%">Recurso</th><th>Operações</th><th class="num" style="width:9%">Qtd.</th><th style="width:18%">Acesso</th></tr></thead>
+  <tbody>
+    <tr><td><code>/health</code></td><td><code>live</code> e <code>ready</code> (verifica o banco)</td><td class="num">2</td><td><span class="chip warn">Anônimo</span></td></tr>
+    <tr><td><code>/api/projects</code></td><td>Listar, obter, criar, alterar (PATCH), excluir</td><td class="num">5</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/milestones</code></td><td>Listar, obter, criar, alterar, excluir</td><td class="num">5</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/project-health</code></td><td>Listar, resumo, obter, criar, alterar, excluir</td><td class="num">6</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/team-members</code></td><td>Listar (lista fixa no código)</td><td class="num">1</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/nps</code> · painel</td><td>Dashboard, filtros, resultados por projeto, respostas, projetos, candidatos a disparo</td><td class="num">8</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/nps</code> · contatos</td><td>Listar, criar, alterar, excluir contatos do cliente</td><td class="num">4</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/nps</code> · disparos</td><td>Listar por projeto, obter, respostas do disparo, criar; criar e remover dispensa</td><td class="num">6</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/nps</code> · exportação</td><td><code>GET responses/export</code> em CSV, com dados pessoais</td><td class="num">1</td><td>Membro do tenant</td></tr>
+    <tr><td><code>/api/nps/public</code></td><td>Obter formulário e enviar resposta pelo token do convite</td><td class="num">2</td><td><span class="chip warn">Anônimo</span> com rate limit</td></tr>
+    <tr class="total"><td>Total</td><td>28 caminhos</td><td class="num">40</td><td>4 anônimas</td></tr>
+  </tbody>
+</table>
+
+<h3>Modelo de dados</h3>
+<p>PostgreSQL único, acessado só por EF Core. Sem procedures, triggers ou jobs no banco. 8 migrations, de março a outubro de 2026.</p>
+<table>
+  <thead><tr><th style="width:24%">Agregado</th><th>Tabelas (DbSet)</th><th style="width:36%">Dados pessoais</th></tr></thead>
+  <tbody>
+    <tr><td>Projetos</td><td><code>Projects</code></td><td>Não</td></tr>
+    <tr><td>Marcos</td><td><code>Milestones</code></td><td>Não</td></tr>
+    <tr><td>Saúde de projetos</td><td><code>ProjectHealth</code></td><td>E-mail de quem reportou</td></tr>
+    <tr><td>NPS · contatos</td><td><code>NpsContacts</code></td><td><span class="chip danger">Sim</span> nome, e-mail e cargo do contato do cliente</td></tr>
+    <tr><td>NPS · coletas e disparos</td><td><code>NpsCollections</code>, <code>NpsDispatches</code>, <code>NpsDispatchTargets</code></td><td>Nome do coletor; token individual por destinatário</td></tr>
+    <tr><td>NPS · respostas</td><td><code>NpsSurveyResponses</code></td><td><span class="chip danger">Sim</span> nome e e-mail do respondente, nota, comentário livre</td></tr>
+  </tbody>
+</table>
+<p class="small muted">Migrations: AddProjectsTable (mar) · AddMilestonesTable (mar) · AddHealthChecksTable (mar) · RenameHealthCheckToProjectHealth (abr) · AddActionPlanComment (mai) · AddNpsModule (jun) · RebuildNpsPhaseOne (ago) · AddNpsDispatchCollector (out). O módulo de NPS foi refeito em agosto, sinal de domínio ainda em amadurecimento.</p>
+
+<h3>Dependências de terceiros</h3>
+<table>
+  <thead><tr><th>Pacote</th><th style="width:13%">Versão</th><th style="width:12%">Licença</th><th style="width:27%">Situação</th></tr></thead>
+  <tbody>
+    <tr><td>ASP.NET Core, EF Core, Blazor WASM, MSAL</td><td>10.0.0–10.0.3</td><td>MIT</td><td>Atual. Versões de patch misturadas (10.0.0 e 10.0.3)</td></tr>
+    <tr><td><code>Npgsql.EntityFrameworkCore.PostgreSQL</code></td><td>10.0.0</td><td>PostgreSQL</td><td>Atual</td></tr>
+    <tr><td><code>FluentValidation.AspNetCore</code></td><td>11.3.1</td><td>Apache-2.0</td><td><span class="chip warn">Descontinuado</span> trocar por validação manual ou pacote base</td></tr>
+    <tr><td><code>OpenTelemetry.*</code></td><td>1.15.x</td><td>Apache-2.0</td><td>Atual; compatível com ADOT</td></tr>
+    <tr><td><code>OpenTelemetry.Instrumentation.EntityFrameworkCore</code></td><td>1.0.0-beta.12</td><td>Apache-2.0</td><td><span class="chip warn">Pré-release</span> em produção</td></tr>
+    <tr><td><code>NSwag.ApiDescription.Client</code></td><td>14.6.3</td><td>MIT</td><td>Atual; gera o cliente do front-end</td></tr>
+    <tr><td><code>System.Security.Cryptography.Pkcs</code> e <code>.Xml</code></td><td>10.0.13</td><td>MIT</td><td>Fixados explicitamente na Infrastructure</td></tr>
+    <tr><td>xUnit, bUnit, Testcontainers, coverlet, AngleSharp</td><td>atuais</td><td>Apache-2.0 / MIT</td><td>Só testes</td></tr>
+    <tr><td><code>SSH.NET</code></td><td>2026.0.0</td><td>MIT</td><td><span class="chip warn">Sem uso</span> no projeto de testes de integração</td></tr>
+  </tbody>
+</table>
+<p class="small muted">Nenhuma licença copyleft ou comercial. Licenças conforme os repositórios públicos dos pacotes; confirmar na due diligence jurídica.</p>
+
+<!-- ============ 01 QUALIDADE ============ -->
+<h2>Qual é a qualidade do projeto?</h2>
+<p class="answer">Boa e governada, mas sem automação que a garanta. <span class="chip good">3,5 de 5</span></p>
+<table>
+  <thead><tr><th style="width:20%">Aspecto</th><th>Achado</th><th style="width:12%">Avaliação</th><th style="width:9%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>Arquitetura</td><td>Monólito modular em 4 camadas; Domain sem dependências; 12 testes de arquitetura. Brecha registrada: os testes olham só referências de <code>.csproj</code> e não pegam o <code>using</code> direto do Domain em <code>ProjectsController.cs</code></td><td><span class="chip good">Forte</span></td><td class="dr">02 05</td></tr>
+    <tr><td>Testes</td><td>437 casos; integração contra Postgres real; última execução: 437 aprovados, 3 ignorados. Cobertura não medida</td><td><span class="chip good">Forte</span></td><td class="dr">15 16</td></tr>
+    <tr><td>Padrões</td><td><code>AGENTS.md</code> com portões de qualidade (Clean Architecture, DDD, Clean Code, REST, cliente) e 7 desvios conhecidos; CODEOWNERS; nullable habilitado; ProblemDetails (RFC 9457) com handler central</td><td><span class="chip good">Forte</span></td><td class="dr">14</td></tr>
+    <tr><td>Complexidade</td><td>~12,3 mil linhas de produção. Pontos quentes: <code>NpsPage.razor.cs</code> (833 linhas) e <code>NpsQueries.cs</code> (591); 23 <code>catch (Exception)</code> no front-end</td><td><span class="chip warn">Atenção</span></td><td class="dr">13</td></tr>
+    <tr><td>Dependências</td><td>Um pacote descontinuado, uma instrumentação em beta e um pacote sem uso</td><td><span class="chip warn">Atenção</span></td><td class="dr">03</td></tr>
+    <tr><td>Análise automática</td><td>CodeQL ativo e sem alertas; Dependabot sem ecossistema (inoperante); sem Sonar</td><td><span class="chip warn">Parcial</span></td><td class="dr">13 23</td></tr>
+    <tr><td>Documentação</td><td>README e <code>AGENTS.md</code> completos; PRD do módulo NPS; protótipos em <code>design/</code>. Sem ADRs, runbooks ou guia de onboarding</td><td><span class="chip warn">Parcial</span></td><td class="dr">05 25</td></tr>
+    <tr><td>Governança da entrega</td><td>Nenhum pipeline de build e teste; os portões de qualidade dependem de disciplina manual</td><td><span class="chip danger">Fraco</span></td><td class="dr">17</td></tr>
+  </tbody>
+</table>
+
+<h3>Testes por camada</h3>
+<table>
+  <thead><tr><th style="width:24%">Camada</th><th class="num" style="width:10%">Testes</th><th>O que garantem</th><th style="width:22%">Ferramenta</th></tr></thead>
+  <tbody>
+    <tr><td>Domínio</td><td class="num">86</td><td>Invariantes e regras de negócio (ex.: data de fim não antecede início, farol semanal sempre em uma segunda-feira, cálculo do NPS)</td><td>xUnit</td></tr>
+    <tr><td>Integração da API</td><td class="num">116</td><td>Contrato de cada endpoint, persistência e erros, com banco real</td><td>WebApplicationFactory + Testcontainers</td></tr>
+    <tr><td>Arquitetura</td><td class="num">12</td><td>Direção das dependências entre camadas; isolamento do módulo NPS</td><td>xUnit</td></tr>
+    <tr><td>Telas</td><td class="num">197</td><td>Renderização e comportamento das páginas Blazor</td><td>bUnit</td></tr>
+    <tr><td>Design system</td><td class="num">26</td><td>Componentes visuais compartilhados</td><td>bUnit</td></tr>
+  </tbody>
+</table>
+
+<h3>Desvios conhecidos (declarados no AGENTS.md)</h3>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:30%">Desvio</th><th>Situação</th><th style="width:14%">Impacto</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Casos de uso que só delegam</td><td>~10 use cases apenas repassam ao repositório</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>2</td><td>Agregados chegando à API</td><td>Projects devolve o agregado ao controller; Milestones e Nps usam Views (padrão a seguir)</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td>3</td><td>Abstrações mortas</td><td><code>IDomainService</code>, <code>Specification&lt;T&gt;</code> e eventos de domínio sem uso em produção</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>4</td><td>Mapeamento de erro duplicado</td><td>Três controllers ainda montam ProblemDetails à mão; dois usam <code>KeyNotFoundException</code> como fluxo</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>5</td><td>Agregados acessados por navegação</td><td><code>Project.Milestones</code> mutável e público; teste só cobre o módulo NPS</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td>6</td><td>Verbo em rota</td><td><code>GET /api/nps/responses/export</code>; mantido para não quebrar o contrato</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>7</td><td>Teste de unidade no projeto de integração</td><td>Não há projeto de testes da Application</td><td><span class="chip good">Baixo</span></td></tr>
+  </tbody>
+</table>
+<p class="small muted">Os 7 desvios estão no backlog de 34 itens (DR-30). Ter as dívidas declaradas pelo próprio autor é um ponto positivo de governança.</p>
+
+<!-- ============ 02 CONEXÃO ============ -->
+<h2>Consigo conectar ao meu ecossistema?</h2>
+<p class="answer">Sim: contrato pronto para o gateway; falta integração com os sistemas da casa. <span class="chip warn">Média</span></p>
+<table>
+  <thead><tr><th style="width:20%">Ponto</th><th>Situação</th><th style="width:26%">Ação</th><th style="width:8%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>Contrato de API</td><td>OpenAPI 3 gerado no build: 28 caminhos, 40 operações; cliente do front-end gerado por NSwag. 4 operações anônimas</td><td>Importar no API Gateway; autorizador JWT, exceto nas rotas públicas e de health</td><td class="dr">10</td></tr>
+    <tr><td>Identidade</td><td>Entra ID com JWT, falha fechada, bloqueio de convidados pela claim <code>acct</code>; sem papéis</td><td>Manter Entra; criar app roles</td><td class="dr">24</td></tr>
+    <tr><td>Mensageria</td><td>Nenhuma fila ou tópico; comunicação só síncrona. Eventos de domínio existem na base, mas não são publicados</td><td>Opcional: EventBridge com outbox</td><td class="dr">11</td></tr>
+    <tr><td>Sistemas externos</td><td>Só o Entra ID</td><td>—</td><td class="dr">12</td></tr>
+    <tr><td>Integrações sem API</td><td>Pessoas e centros de entrega fixos no código (<code>TeamRoster</code>, <code>DeliveryCenter</code>); CSV de NPS baixado e enviado por e-mail</td><td>Consumir RH e CRM; expor relatório de NPS por API</td><td class="dr">27</td></tr>
+    <tr><td>Dados</td><td>PostgreSQL único, 8 migrations, sem procedures nem jobs</td><td>Nenhum acoplamento de banco com outros sistemas</td><td class="dr">07</td></tr>
+    <tr><td>Padrão da empresa</td><td>Node.js em EKS atrás do API Gateway; produto é .NET 10</td><td>Divergência de stack aceita como exceção</td><td class="dr">29</td></tr>
+  </tbody>
+</table>
+
+<h3>Fluxo de autenticação</h3>
+<ol>
+  <li>O front-end Blazor autentica o colaborador no Entra ID com MSAL (OIDC) e recebe um token de acesso.</li>
+  <li>Cada chamada à API leva o token no cabeçalho. A API valida emissor (<code>login.microsoftonline.com/{tenant}/v2.0</code>), audiência (client id) e assinatura.</li>
+  <li>A política padrão (<code>FallbackPolicy</code>) exige usuário autenticado e <code>acct = 0</code> (membro do tenant). Convidados recebem 403. Sem configuração de tenant, a API não sobe: falha fechada.</li>
+  <li>Não há autorização por papel nem por recurso: passada a política padrão, o usuário pode tudo.</li>
+  <li>O cliente externo acessa só o formulário público, identificado por um token GUID individual do convite.</li>
+</ol>
+<p>No destino, o autorizador JWT do API Gateway pode repetir a validação de emissor e audiência na borda. A API mantém a validação própria, porque a regra de <code>acct</code> e os futuros papéis ficam nela.</p>
+
+<h3>Aderência aos padrões da casa</h3>
+<p>As ADRs abaixo são <span class="tag-mock">simuladas</span> a partir do ecossistema informado (Node.js, EKS, API Gateway). Devem ser trocadas pelas decisões reais da empresa.</p>
+<table>
+  <thead><tr><th style="width:6%">ADR</th><th style="width:36%">Decisão</th><th style="width:15%">Hoje</th><th>Observação</th></tr></thead>
+  <tbody>
+    <tr><td class="dr">01</td><td>Serviços escritos em Node.js / TypeScript</td><td><span class="chip danger">Não aderente</span></td><td>.NET 10; pedir exceção formal</td></tr>
+    <tr><td class="dr">02</td><td>Execução em EKS, implantação por Helm</td><td><span class="chip warn">Na absorção</span></td><td>Contêiner e probes prontos; chart a criar</td></tr>
+    <tr><td class="dr">03</td><td>Exposição só pelo API Gateway, com contrato OpenAPI</td><td><span class="chip good">Aderente</span></td><td>Contrato gerado no build</td></tr>
+    <tr><td class="dr">04</td><td>Identidade corporativa via OIDC / JWT</td><td><span class="chip good">Aderente</span></td><td>Entra ID com falha fechada</td></tr>
+    <tr><td class="dr">05</td><td>Autorização por papel e trilha de auditoria</td><td><span class="chip danger">Não aderente</span></td><td>Entregas 2 e 3 do plano</td></tr>
+    <tr><td class="dr">06</td><td>Dados pessoais em sa-east-1</td><td><span class="chip danger">Não aderente</span></td><td>Hoje em us-central1; entrega 8</td></tr>
+    <tr><td class="dr">07</td><td>PostgreSQL gerenciado como banco relacional</td><td><span class="chip good">Aderente</span></td><td>Mesmo motor; só muda o provedor</td></tr>
+    <tr><td class="dr">08</td><td>Segredos em cofre gerenciado</td><td><span class="chip warn">Equivalente</span></td><td>Secret Manager do Google; trocar pelo da AWS</td></tr>
+    <tr><td class="dr">09</td><td>Telemetria em OpenTelemetry</td><td><span class="chip good">Aderente</span></td><td>OTel nativo; trocar só o destino</td></tr>
+    <tr><td class="dr">10</td><td>Esteira com testes e varredura obrigatórios</td><td><span class="chip danger">Não aderente</span></td><td>Entrega 4 do plano</td></tr>
+    <tr><td class="dr">11</td><td>Integração assíncrona por eventos</td><td><span class="chip info">Não se aplica</span></td><td>Sem consumidores hoje; opcional</td></tr>
+    <tr><td class="dr">12</td><td>Contêineres sem privilégio de root</td><td><span class="chip danger">Não aderente</span></td><td>Uma linha no Dockerfile</td></tr>
+  </tbody>
+</table>
+<p class="small muted">Resultado: 4 aderentes, 2 a resolver na absorção ou equivalentes, 5 não aderentes (4 resolvidas pelo plano; a de linguagem exige exceção) e 1 não aplicável.</p>
+
+<!-- ============ 03 ABSORÇÃO ============ -->
+<h2>Consigo absorver? Qual o esforço?</h2>
+<p class="answer">Sim. Dos 13 componentes, 7 têm dificuldade baixa, 4 média e 2 alta. <span class="chip warn">Esforço médio</span></p>
+<table>
+  <thead><tr><th style="width:17%">Componente</th><th style="width:25%">Hoje</th><th>No ecossistema AWS</th><th style="width:12%">Dificuldade</th><th style="width:8%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>Linguagem e sustentação</td><td>.NET 10 e Blazor; 1 pessoa-chave</td><td>Roda no EKS sem problema; o time Node precisa aprender a sustentar .NET</td><td><span class="chip danger">Alta</span></td><td class="dr">26 29</td></tr>
+    <tr><td>Integração</td><td>Nenhuma; dados mestres no código</td><td>Consumir APIs de RH e CRM</td><td><span class="chip danger">Alta</span></td><td class="dr">27</td></tr>
+    <tr><td>Borda de API</td><td>nginx faz proxy de <code>/api</code></td><td>API Gateway com importação do OpenAPI, autorizador JWT e throttling</td><td><span class="chip warn">Média</span></td><td class="dr">10</td></tr>
+    <tr><td>Proxy e IP do cliente</td><td>Confia em 1 proxy (<code>Program.cs:57-73</code>, <code>ForwardLimit = 1</code>)</td><td>Refazer a cadeia de proxies; sem isso, o rate limit do formulário público usa o IP errado</td><td><span class="chip warn">Média</span></td><td class="dr">04</td></tr>
+    <tr><td>Banco de dados</td><td>Cloud SQL us-central1, ~1,2 GB, backup de 7 dias</td><td>RDS sa-east-1 com TLS; resolve a residência exigida pela LGPD</td><td><span class="chip warn">Média</span></td><td class="dr">08 09</td></tr>
+    <tr><td>Entrega e ambientes</td><td>Scripts <code>gcloud</code> locais; sem homologação</td><td>Esteira da casa com build .NET, testes e varredura; ambiente de homologação</td><td><span class="chip warn">Média</span></td><td class="dr">06 17</td></tr>
+    <tr><td>Execução da API</td><td>Cloud Run (Knative) com sidecar de coletor</td><td>Deployment no EKS via Helm; probes <code>/health/live</code> e <code>/health/ready</code> já existem</td><td><span class="chip good">Baixa</span></td><td class="dr">04</td></tr>
+    <tr><td>Front-end</td><td>nginx 1.27 no Cloud Run, com CSP</td><td>Estáticos em S3 + CloudFront; CSP via response headers policy</td><td><span class="chip good">Baixa</span></td><td class="dr">04</td></tr>
+    <tr><td>Limite de taxa</td><td>Em memória, por instância</td><td>Throttling do API Gateway, mantendo o limite por token na API</td><td><span class="chip good">Baixa</span></td><td class="dr">24</td></tr>
+    <tr><td>Migrations</td><td>Cloud Run Job com imagem do SDK completo</td><td>Job do Kubernetes ou hook do Helm; avaliar bundle de migrations para imagem menor</td><td><span class="chip good">Baixa</span></td><td class="dr">07</td></tr>
+    <tr><td>Segredos</td><td>Secret Manager</td><td>Secrets Manager via External Secrets</td><td><span class="chip good">Baixa</span></td><td class="dr">24</td></tr>
+    <tr><td>Observabilidade</td><td>OTel para o Google, sem alertas</td><td>Coletor ADOT, CloudWatch e X-Ray; criar alertas</td><td><span class="chip good">Baixa</span></td><td class="dr">20</td></tr>
+    <tr><td>Imagem</td><td>Roda como root</td><td>Uma linha (<code>USER</code>) no Dockerfile</td><td><span class="chip good">Baixa</span></td><td class="dr">04</td></tr>
+  </tbody>
+</table>
+
+<h3>Arquitetura de destino</h3>
+<figure>
+<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" font-size="13" role="img" aria-label="Arquitetura de destino do px-operations na AWS">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d8d8d"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ee7c38"/></marker>
+  </defs>
+  <g fill="#fff" stroke="#b8b8b8" stroke-width="1.25">
+    <rect x="24" y="16" width="224" height="56" rx="8"/>
+    <rect x="268" y="16" width="224" height="56" rx="8"/>
+    <rect x="512" y="16" width="224" height="56" rx="8"/>
+    <rect x="24" y="104" width="224" height="56" rx="8"/>
+    <rect x="268" y="104" width="224" height="56" rx="8"/>
+  </g>
+  <rect x="24" y="192" width="712" height="144" rx="8" fill="#f2eafa" stroke="#7f2ec9" stroke-width="2"/>
+  <g fill="#fff" stroke="#b8b8b8" stroke-width="1.25">
+    <rect x="40" y="228" width="158" height="72" rx="8"/>
+    <rect x="214" y="228" width="158" height="72" rx="8"/>
+    <rect x="388" y="228" width="158" height="72" rx="8"/>
+    <rect x="562" y="228" width="158" height="72" rx="8"/>
+    <rect x="24" y="368" width="164" height="72" rx="8"/>
+    <rect x="384" y="368" width="164" height="72" rx="8"/>
+    <rect x="564" y="368" width="164" height="72" rx="8"/>
+  </g>
+  <rect x="204" y="368" width="164" height="72" rx="8" fill="#fff" stroke="#ee7c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g fill="none" stroke="#8d8d8d" stroke-width="1.25">
+    <path d="M136 72V102" marker-end="url(#b)"/>
+    <path d="M380 72V102" marker-end="url(#b)"/>
+    <path d="M248 132H266" marker-end="url(#b)"/>
+    <path d="M492 132H624V74" marker-end="url(#b)"/>
+    <path d="M380 160V176H119V226" marker-end="url(#b)"/>
+    <path d="M106 300V366" marker-end="url(#b)"/>
+    <path d="M467 300V366" marker-end="url(#b)"/>
+    <path d="M646 300V366" marker-end="url(#b)"/>
+  </g>
+  <path d="M170 300V352H286V366" fill="none" stroke="#ee7c38" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#o)"/>
+  <g text-anchor="middle" fill="#121212" font-weight="600">
+    <text x="136" y="40">Colaborador</text>
+    <text x="380" y="40">Cliente do projeto</text>
+    <text x="624" y="40">Microsoft Entra ID</text>
+    <text x="136" y="128">CloudFront + S3</text>
+    <text x="380" y="128">Amazon API Gateway</text>
+    <text x="119" y="252">API px-operations</text>
+    <text x="293" y="252">Job de migrations</text>
+    <text x="467" y="252">Coletor ADOT</text>
+    <text x="641" y="252">External Secrets</text>
+    <text x="106" y="392">RDS PostgreSQL</text>
+    <text x="286" y="392">RH e CRM</text>
+    <text x="466" y="392">CloudWatch e X-Ray</text>
+    <text x="646" y="392">Secrets Manager</text>
+  </g>
+  <text x="720" y="216" text-anchor="end" fill="#7f2ec9" font-weight="600">Cluster EKS existente · namespace px-operations · Helm</text>
+  <g text-anchor="middle" fill="#626262" font-size="11.5">
+    <text x="136" y="60">Navegador, login MSAL</text>
+    <text x="380" y="60">Formulário NPS, sem login</text>
+    <text x="624" y="60">Emite e assina os tokens</text>
+    <text x="136" y="148">Estáticos e CSP; /api ao gateway</text>
+    <text x="380" y="148">OpenAPI, autorizador JWT, throttling</text>
+    <text x="119" y="272">Deployment, 2 réplicas</text><text x="119" y="288">probes live e ready</text>
+    <text x="293" y="272">Hook do Helm</text><text x="293" y="288">8 migrations EF Core</text>
+    <text x="467" y="272">Traces e métricas</text><text x="467" y="288">OTLP</text>
+    <text x="641" y="272">Connection string</text><text x="641" y="288">e chaves</text>
+    <text x="106" y="412">sa-east-1, TLS</text><text x="106" y="428">backups automáticos</text>
+    <text x="286" y="412">Cadastros oficiais</text><text x="286" y="428">a integrar</text>
+    <text x="466" y="412">Painéis e alertas</text><text x="466" y="428">a criar</text>
+    <text x="646" y="412">Rotação gerenciada</text><text x="646" y="428">pela AWS</text>
+  </g>
+  <g fill="#626262" font-size="11.5">
+    
+    <text x="560" y="124" text-anchor="middle">JWKS</text>
+  </g>
+  <g font-size="11.5">
+    <rect x="24" y="464" width="14" height="10" rx="2" fill="#f2eafa" stroke="#7f2ec9" stroke-width="1.5"/>
+    <text x="46" y="473" fill="#626262">Cluster da casa</text>
+    <rect x="170" y="464" width="14" height="10" rx="2" fill="#fff" stroke="#ee7c38" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="192" y="473" fill="#626262">Integração a construir</text>
+  </g>
+</svg>
+<figcaption>Proposta de destino. Premissas não confirmadas: RDS, Secrets Manager com External Secrets, ADOT e Helm como padrão da casa (DR-29).</figcaption>
+</figure>
+
+<h3>Plano de absorção</h3>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:16%">Frente</th><th>Entrega</th><th style="width:15%">Depende de</th><th style="width:11%">Esforço</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Pessoas</td><td>Transferência de conhecimento do autor e capacitação do time Node em .NET</td><td>Contrato</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>2</td><td>Segurança e LGPD</td><td>App roles do Entra ID com testes de autorização por endpoint</td><td>1</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td>3</td><td>Segurança e LGPD</td><td>Trilha de auditoria das escritas (quem, quando, o quê)</td><td>1</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td>4</td><td>Migração AWS</td><td>Esteira com build .NET, testes e varredura de imagem</td><td>—</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>5</td><td>Migração AWS</td><td>Helm chart para o EKS, imagem não-root, probes e autoescala</td><td>4</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td>6</td><td>Migração AWS</td><td>Secrets Manager, coletor ADOT e alertas</td><td>5</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>7</td><td>Migração AWS</td><td>Ambiente de homologação</td><td>5, 6</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>8</td><td>Migração AWS</td><td>RDS PostgreSQL em sa-east-1, migração dos dados e job de migrations</td><td>5</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>9</td><td>Migração AWS</td><td>API Gateway: importação do OpenAPI, autorizador JWT, throttling e cadeia de proxies</td><td>5</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>10</td><td>Migração AWS</td><td>Front-end em S3 com CloudFront e ajuste da CSP</td><td>9</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>11</td><td>Segurança e LGPD</td><td>Pentest no ambiente novo e correção dos achados</td><td>2, 3, 9</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td>12</td><td>Integração</td><td>Pessoas e centros de entrega vindos de RH e CRM; relatório de NPS por API</td><td>8; APIs de RH e CRM</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr class="total"><td></td><td>Total</td><td>Migração AWS pesa mais pelo volume: 7 entregas</td><td></td><td><span class="chip warn">Médio</span></td></tr>
+  </tbody>
+</table>
+<p class="small muted">Opcional: publicar eventos no EventBridge com outbox (por exemplo, NPS respondido), esforço baixo. <strong>Escala:</strong> baixo é ajuste pontual, sem mudar a arquitetura; médio é trabalho dedicado, com mudança de código ou infraestrutura; alto é trabalho extenso, que atravessa o sistema ou depende de outras áreas.</p>
+
+<!-- ============ SEGURANÇA ============ -->
+<h2 class="no-num">Segurança em detalhe</h2>
+<h3>Controles existentes</h3>
+<table>
+  <thead><tr><th style="width:20%">Controle</th><th>Como está implementado</th><th style="width:14%">Avaliação</th></tr></thead>
+  <tbody>
+    <tr><td>Autenticação</td><td>JWT do Entra ID validado na API (emissor, audiência, assinatura); falha fechada sem configuração</td><td><span class="chip good">Adequado</span></td></tr>
+    <tr><td>Autorização</td><td>Política única: usuário autenticado e membro do tenant (<code>acct = 0</code>). Sem papéis nem regras por recurso</td><td><span class="chip danger">Insuficiente</span></td></tr>
+    <tr><td>Formulário público</td><td>Token GUID individual por destinatário; disparo com data de expiração; rate limit de janela fixa, 60 envios por hora por token e IP</td><td><span class="chip good">Adequado</span></td></tr>
+    <tr><td>Cabeçalhos HTTP</td><td><code>nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code> e CSP restritiva. A CSP exige <code>wasm-unsafe-eval</code> (Blazor) e permite <code>unsafe-inline</code> em estilos e fontes do Google</td><td><span class="chip good">Adequado</span></td></tr>
+    <tr><td>CORS</td><td>Política só em desenvolvimento; em produção, front e API ficam na mesma origem via proxy</td><td><span class="chip good">Adequado</span></td></tr>
+    <tr><td>Tratamento de erros</td><td>ProblemDetails com handler central, sem stack trace exposto</td><td><span class="chip good">Adequado</span></td></tr>
+    <tr><td>Segredos</td><td>Connection string no Secret Manager; <code>.env</code> fora do versionamento</td><td><span class="chip good">Adequado</span></td></tr>
+    <tr><td>Auditoria</td><td>Identidade do usuário não é usada no back-end; nenhuma escrita é registrada</td><td><span class="chip danger">Ausente</span></td></tr>
+    <tr><td>Contêiner</td><td>Imagem <code>aspnet:10.0</code> rodando como root; estágio de migrations usa a imagem do SDK completo</td><td><span class="chip warn">Melhorar</span></td></tr>
+    <tr><td>Análise de código e dependências</td><td>CodeQL ativo; Dependabot sem ecossistema</td><td><span class="chip warn">Parcial</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Lacunas a fechar na absorção</h3>
+<table>
+  <thead><tr><th style="width:11%">Severidade</th><th>Lacuna</th><th style="width:28%">Recomendação</th><th style="width:8%">DR</th></tr></thead>
+  <tbody>
+    <tr><td><span class="chip danger">Alta</span></td><td>Sem autorização por papel: qualquer membro do tenant cria, apaga e exporta tudo, inclusive dados pessoais (<code>AuthenticationExtensions.cs</code>)</td><td>App roles (leitura, gestão, administração de NPS) e testes de autorização por endpoint</td><td class="dr">24</td></tr>
+    <tr><td><span class="chip danger">Alta</span></td><td>Sem trilha de auditoria das escritas</td><td>Interceptor do EF Core registrando usuário, data e alteração</td><td class="dr">24</td></tr>
+    <tr><td><span class="chip danger">Alta</span></td><td>Nunca houve pentest; o formulário público anônimo será exposto em uma nova borda</td><td>Pentest no ambiente AWS, antes da virada</td><td class="dr">22</td></tr>
+    <tr><td><span class="chip warn">Média</span></td><td>Dados pessoais nos EUA, sem RIPD, base legal ou retenção (<code>REGION=us-central1</code>)</td><td>RDS em sa-east-1; RIPD e política de retenção com o jurídico</td><td class="dr">09</td></tr>
+    <tr><td><span class="chip warn">Média</span></td><td>Exportação CSV com nome e e-mail sem restrição de perfil</td><td>Restringir ao papel de administração de NPS e auditar cada exportação</td><td class="dr">27</td></tr>
+    <tr><td><span class="chip warn">Média</span></td><td>SCA inoperante (<code>.github/dependabot.yml</code> sem ecossistema)</td><td>Ativar o ecossistema NuGet ou usar a varredura da esteira da casa</td><td class="dr">23</td></tr>
+    <tr><td><span class="chip good">Baixa</span></td><td>Imagem como root; <code>SECURITY.md</code> é o modelo padrão</td><td>Usuário não-root; política de divulgação real</td><td class="dr">04</td></tr>
+  </tbody>
+</table>
+
+<h3>Dados pessoais (LGPD)</h3>
+<table>
+  <thead><tr><th style="width:22%">Dado</th><th style="width:22%">Onde</th><th>Titular</th><th style="width:30%">Pendência</th></tr></thead>
+  <tbody>
+    <tr><td>Nome, e-mail e cargo</td><td><code>NpsContacts</code></td><td>Contato do cliente</td><td rowspan="2">Base legal, prazo de retenção e processo de exclusão; residência no Brasil</td></tr>
+    <tr><td>Nome, e-mail e comentário livre</td><td><code>NpsSurveyResponses</code></td><td>Respondente da pesquisa</td></tr>
+    <tr><td>E-mail de quem reportou</td><td><code>ProjectHealth</code></td><td>Colaborador</td><td>Baixo risco; incluir no RIPD</td></tr>
+    <tr><td>Arquivo CSV exportado</td><td>Máquinas e e-mail da diretoria</td><td>Contatos e respondentes</td><td>Cópias fora do sistema, sem controle</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 04 ALTERAÇÃO ============ -->
+<h2>Qual o esforço para alterar o software?</h2>
+<p class="answer">Baixo para um time .NET; o processo de entrega é o gargalo. <span class="chip warn">Baixa a média</span></p>
+<div class="two-col">
+  <div>
+    <h3>Facilita</h3>
+    <ul>
+      <li>Camadas isoladas: regras de negócio no Domain, sem lógica em banco <span class="dr">07</span></li>
+      <li>Testes de integração reais dão segurança para refatorar <span class="dr">15</span></li>
+      <li>Dívidas conhecidas e priorizadas no backlog (34 itens) <span class="dr">30</span></li>
+      <li>Cliente do front-end gerado do contrato: mudança de API propaga sem retrabalho manual <span class="dr">10</span></li>
+      <li>Design system próprio (<code>PxOperations.Ui</code>) reaproveitado nas telas</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Dificulta</h3>
+    <ul>
+      <li>3 de ~25 deploys revertidos (12%), sem homologação <span class="dr">06 18</span></li>
+      <li>Sem tags nem changelog: não se sabe qual versão está em produção <span class="dr">19</span></li>
+      <li>Módulo NPS concentra a complexidade e foi refeito em agosto <span class="dr">13</span></li>
+      <li>Conhecimento em uma pessoa; time receptor é Node <span class="dr">26</span></li>
+      <li>Módulo de alocação planejado para o 1º tri/2027 concorre com a absorção <span class="dr">32</span></li>
+    </ul>
+  </div>
+</div>
+
+<h3>Pontos quentes</h3>
+<table>
+  <thead><tr><th style="width:32%">Arquivo</th><th class="num" style="width:10%">Linhas</th><th>Por que importa</th></tr></thead>
+  <tbody>
+    <tr><td><code>NpsPage.razor.cs</code></td><td class="num">833</td><td>Code-behind da tela de NPS com estado, filtros, modais e chamadas; quebra já está no backlog</td></tr>
+    <tr><td><code>NpsQueries.cs</code></td><td class="num">591</td><td>Consultas de leitura do painel e dos resultados; concentra a lógica de agregação</td></tr>
+    <tr><td>Front-end (23 ocorrências)</td><td class="num">—</td><td><code>catch (Exception)</code> genérico esconde a causa dos erros e dificulta o suporte</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 05 VALE A PENA ============ -->
+<h2>Vale a pena?</h2>
+<p class="answer">Sim: replataformar e refatorar, sem reconstruir. <span class="chip good">TIME: Invest</span></p>
+<table>
+  <thead><tr><th style="width:24%">Lente</th><th style="width:22%">Classificação</th><th>Justificativa</th></tr></thead>
+  <tbody>
+    <tr><td>Modelo TIME (Gartner)</td><td>Invest</td><td>Adequação técnica alta; as lacunas são de governança, não de base</td></tr>
+    <tr><td>Pace-Layered</td><td>Sistema de diferenciação</td><td>Apoia processos próprios (saúde de projeto e NPS) com regras específicas</td></tr>
+    <tr><td>Modernização</td><td>Replataformar e refatorar</td><td>Absorver: esforço médio. Reescrever em Node: esforço alto, com risco de regressão funcional</td></tr>
+    <tr><td>Requisitos (DR-28)</td><td>Modestos</td><td>~150 usuários, 99,5% em horário comercial, RTO de 4 h e RPO de 24 h: cabem em 2 réplicas no cluster existente e no backup padrão do RDS</td></tr>
+  </tbody>
+</table>
+
+<h3>Riscos</h3>
+<table>
+  <thead><tr><th>Risco</th><th style="width:13%">Probabilidade</th><th style="width:10%">Impacto</th><th style="width:34%">Mitigação</th></tr></thead>
+  <tbody>
+    <tr><td>Perda de conhecimento (93% dos commits de uma pessoa)</td><td>Média</td><td>Alto</td><td>Transferência como cláusula contratual; 2 donos no time</td></tr>
+    <tr><td>Time Node sem experiência em .NET</td><td>Alta</td><td>Alto</td><td>Capacitação planejada e pareamento com o autor</td></tr>
+    <tr><td>Alteração indevida de dados sem rastreabilidade</td><td>Média</td><td>Alto</td><td>Papéis e auditoria antes de ampliar o uso</td></tr>
+    <tr><td>Não conformidade com a LGPD</td><td>Média</td><td>Alto</td><td>Migrar para sa-east-1; RIPD e retenção com o jurídico</td></tr>
+    <tr><td>Rate limit do formulário público errado atrás da nova borda</td><td>Média</td><td>Médio</td><td>Refazer <code>ForwardedHeaders</code> com a cadeia real de proxies e testar</td></tr>
+    <tr><td>Regressão em produção</td><td>Alta</td><td>Médio</td><td>Esteira com testes obrigatórios e homologação</td></tr>
+    <tr><td>Conflito com o roadmap do fornecedor</td><td>Média</td><td>Médio</td><td>Congelar o módulo novo até o fim da migração</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ ANEXO ============ -->
+<h2 class="no-num page-break">Anexo: achados por data request</h2>
+<p>Cenário de teste: o código é real (repositório px-operations). As demais respostas do fornecedor são simuladas e estão marcadas como mock. Dos 32 data requests, 13 têm origem no repositório, 8 combinam repositório e mock, 10 são mock e 1 foi informado pelo adquirente.</p>
+<table class="small">
+  <thead><tr><th style="width:5%">DR</th><th style="width:17%">Item</th><th>O que foi recebido</th><th style="width:28%">Implicação</th><th style="width:12%">Origem</th></tr></thead>
+  <tbody>
+    <tr><td class="dr">01</td><td>Código e histórico Git</td><td>58 commits desde mar/2026, 3 contribuidores (54, 3 e 1)</td><td>Conhecimento concentrado</td><td>Repositório</td></tr>
+    <tr><td class="dr">02</td><td>Repositórios</td><td>1 repositório: API em 4 camadas, Blazor e 5 projetos de teste</td><td>Escopo de aquisição simples</td><td>Repositório</td></tr>
+    <tr><td class="dr">03</td><td>Build e dependências</td><td>.NET 10; EF Core, Npgsql, FluentValidation, OpenTelemetry, NSwag</td><td>1 descontinuado, 1 beta, 1 sem uso</td><td>Repositório</td></tr>
+    <tr><td class="dr">04</td><td>Deploy e infraestrutura</td><td>Dockerfile multi-stage, compose, manifesto Cloud Run, scripts gcloud</td><td>Sem IaC; Helm a criar</td><td>Repositório</td></tr>
+    <tr><td class="dr">05</td><td>Diagramas e ADRs</td><td>Sem ADRs; decisões no README e AGENTS.md; diagrama de contexto</td><td>Registrar ADRs na absorção</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">06</td><td>Ambientes</td><td>Local e produção; sem homologação</td><td>Criar homologação</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">07</td><td>Esquema do banco</td><td>PostgreSQL via EF Core, 8 migrations, sem procedures</td><td>Migração de banco simples</td><td>Repositório</td></tr>
+    <tr><td class="dr">08</td><td>Volumetria e backup</td><td>~1,2 GB, ~180 projetos, ~4.000 respostas; backup diário, 7 dias</td><td>Cabe no RDS padrão</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">09</td><td>Dados pessoais</td><td>Nome e e-mail de contatos e respondentes; sem RIPD; dados nos EUA</td><td>Adequação LGPD obrigatória</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">10</td><td>Contratos de API</td><td>OpenAPI 3 gerado no build; cliente NSwag</td><td>Importável no API Gateway</td><td>Repositório</td></tr>
+    <tr><td class="dr">11</td><td>Mensageria</td><td>Não usa filas nem tópicos</td><td>Eventos são opcionais</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">12</td><td>Sistemas externos</td><td>Só Entra ID</td><td>Baixo acoplamento</td><td>Repositório</td></tr>
+    <tr><td class="dr">13</td><td>Análise estática</td><td>Sem Sonar; análise BRQ: ~12,3 mil linhas, 2 pontos quentes, 23 catch genéricos</td><td>Refatorar tela de NPS</td><td>Repositório (análise BRQ)</td></tr>
+    <tr><td class="dr">14</td><td>Padrões e code review</td><td>AGENTS.md com regras e 7 desvios; CODEOWNERS</td><td>Governança forte</td><td>Repositório</td></tr>
+    <tr><td class="dr">15</td><td>Suíte de testes</td><td>437 testes em 5 projetos; sem relatório de cobertura</td><td>Publicar cobertura na esteira</td><td>Repositório</td></tr>
+    <tr><td class="dr">16</td><td>Execuções de teste</td><td>437 aprovados, 0 falhas, 3 ignorados (02/12/2026)</td><td>Suíte estável</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">17</td><td>CI/CD</td><td>Só CodeQL e envio de dependências; resto manual</td><td>Criar esteira</td><td>Repositório</td></tr>
+    <tr><td class="dr">18</td><td>Histórico de deploys</td><td>~25 deploys desde abr/2026, 3 revertidos</td><td>12% de falha de mudança</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">19</td><td>Branches e release</td><td>Trabalho direto na main, PRs revisados; sem tags nem changelog</td><td>Adotar versionamento</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">20</td><td>Monitoração</td><td>OTel para o Google; Cloud Logging; nenhum alerta</td><td>Criar alertas no CloudWatch</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">21</td><td>Incidentes e SLAs</td><td>2 incidentes em 2026 (40 min e 2 h); sem postmortem nem SLA</td><td>Definir SLA na absorção</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">22</td><td>Pentest</td><td>Nunca realizado</td><td>Pentest antes da virada</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">23</td><td>SCA e SAST</td><td>CodeQL sem alertas; Dependabot inoperante</td><td>Ativar SCA</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">24</td><td>Segredos e acesso</td><td>Secret Manager; Entra ID com JWT; sem papéis nem auditoria</td><td>Papéis e auditoria obrigatórios</td><td>Repositório</td></tr>
+    <tr><td class="dr">25</td><td>Documentação</td><td>README e AGENTS.md completos; sem runbooks nem onboarding</td><td>Escrever runbooks</td><td>Repositório</td></tr>
+    <tr><td class="dr">26</td><td>Time</td><td>1 sênior .NET responsável por quase tudo; 2 colaboradores pontuais</td><td>Transferência contratual</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">27</td><td>Integrações sem API</td><td>Pessoas fixas no código; CSV de NPS por e-mail</td><td>Integrar RH e CRM</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">28</td><td>Requisitos não funcionais</td><td>~150 usuários; 99,5% em horário comercial; RTO 4 h; RPO 24 h</td><td>Requisitos modestos</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">29</td><td>Padrões da empresa</td><td>Node.js, EKS e API Gateway; RDS, Secrets Manager, ADOT e Helm assumidos</td><td>Exceção de stack .NET</td><td>Informado + premissa</td></tr>
+    <tr><td class="dr">30</td><td>Backlog técnico</td><td>34 itens: papéis, auditoria, integração com RH, CI, quebra da tela de NPS</td><td>Backlog alinhado ao plano</td><td>Repositório + mock</td></tr>
+    <tr><td class="dr">31</td><td>Custos de infraestrutura</td><td>Cloud Run e Cloud SQL; sem licenças pagas</td><td>Nada a transferir além do código</td><td><span class="tag-mock">Mock</span></td></tr>
+    <tr><td class="dr">32</td><td>Roadmap</td><td>Módulo de alocação no 1º tri/2027; congelamento em dezembro</td><td>Congelar até a migração</td><td><span class="tag-mock">Mock</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Limitações</h3>
+<ul>
+  <li>O código foi lido, não compilado nem executado (sem .NET SDK no ambiente de análise). A cobertura de testes não foi medida.</li>
+  <li>As respostas mock substituem dados reais do fornecedor; com o retorno real, os níveis de esforço devem ser revistos.</li>
+  <li>Esforço em níveis (baixo, médio, alto), por julgamento técnico; não inclui valores financeiros nem prazos.</li>
+  <li>A aderência foi medida contra ADRs simuladas, porque as decisões de arquitetura obrigatórias da empresa não foram fornecidas.</li>
+</ul>
+
+</body>
+</html>

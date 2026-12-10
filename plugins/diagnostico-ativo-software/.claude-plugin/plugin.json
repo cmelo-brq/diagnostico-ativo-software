@@ -1,0 +1,8 @@
+{
+    "name":  "diagnostico-ativo-software",
+    "description":  "Diagnóstico de ativo de software: Data Request + código viram parecer executivo, relatório técnico e apresentação em PDF (design system BRQ).",
+    "version":  "1.0.0",
+    "author":  {
+                   "name":  "cmelo-brq"
+               }
+}

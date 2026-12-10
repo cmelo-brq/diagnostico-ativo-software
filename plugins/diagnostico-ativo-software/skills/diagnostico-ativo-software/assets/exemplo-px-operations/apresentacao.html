@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diagnóstico px-operations · Apresentação</title>
+<link rel="stylesheet" href="brq-slides.css">
+</head>
+<body>
+
+<!-- 1. Capa -->
+<section class="slide dark cover-s">
+  <div class="ring"></div>
+  <img class="logo" src="logo-brq.svg" alt="BRQ">
+  <div class="main">
+    <p class="kicker">Diagnóstico de ativo de software</p>
+    <h1>px-operations</h1>
+    <p class="sub">Pode ser absorvido? Com quanto esforço? Vale a pena?</p>
+    <p class="meta">10 de dezembro de 2026 · Base: 32 data requests (cenário de teste) · Destino: AWS, Kubernetes e API Gateway</p>
+  </div>
+  <div class="bar"></div>
+</section>
+
+<!-- 2. Veredito -->
+<section class="slide">
+  <p class="kicker">Parecer</p>
+  <div class="body center">
+    <p class="big-verdict">Pode ser absorvido, <em>com condições.</em></p>
+    <p class="lead">Software bem construído, que se conecta à sua arquitetura sem ser reescrito. O esforço está em trazê-lo para o seu padrão de nuvem, segurança e LGPD, e em preparar o time para a linguagem dele.</p>
+    <div class="kpis">
+      <div class="kpi"><p class="l">Qualidade</p><p class="v">3,5 de 5</p><p class="n">Bem construído, pouco automatizado</p></div>
+      <div class="kpi"><p class="l">Esforço para absorver</p><p class="v">Médio</p><p class="n">Uma única vez; o maior peso é a nuvem</p></div>
+      <div class="kpi"><p class="l">Encaixe na arquitetura</p><p class="v">4 de 6</p><p class="n">Pontos que encaixam; a linguagem não</p></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 3. As cinco perguntas -->
+<section class="slide">
+  <p class="kicker">Resumo</p>
+  <h2 class="title">Cinco perguntas, cinco respostas</h2>
+  <div class="body">
+    <div class="cards">
+      <div class="card"><div class="n">1</div><p class="q">Qual é a qualidade do projeto?</p><p class="a">Boa. Organizado e com muitos testes automáticos; falta automação na entrega.</p><span class="chip good">Boa</span></div>
+      <div class="card"><div class="n">2</div><p class="q">Consigo conectar ao meu ecossistema?</p><p class="a">Sim. As APIs já estão no formato do gateway; falta ligar ao RH e ao CRM.</p><span class="chip warn">Com ajustes</span></div>
+      <div class="card"><div class="n">3</div><p class="q">Consigo absorver? Qual o esforço?</p><p class="a">Sim, com esforço médio: AWS, segurança, LGPD e capacitação.</p><span class="chip warn">Esforço médio</span></div>
+      <div class="card"><div class="n">4</div><p class="q">Qual o esforço para alterar?</p><p class="a">Baixo para quem conhece .NET; o time Node precisa de capacitação.</p><span class="chip warn">Baixo a médio</span></div>
+      <div class="card"><div class="n">5</div><p class="q">Vale a pena?</p><p class="a">Sim. Adaptar exige esforço médio; reescrever, alto.</p><span class="chip good">Investir</span></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 4. Qualidade -->
+<section class="slide">
+  <p class="kicker">1 · Qualidade</p>
+  <h2 class="title">Bem construído e testado, mas pouco automatizado</h2>
+  <div class="body">
+    <p class="answer">Nota 3,5 de 5 <span class="chip good">Boa</span></p>
+    <div class="cols">
+      <div><h3>O que está bom</h3><ul>
+        <li>Organizado em partes independentes</li>
+        <li>437 testes automáticos, inclusive com banco de dados real</li>
+        <li>Regras de desenvolvimento escritas e dívidas técnicas listadas</li>
+      </ul></div>
+      <div><h3>O que preocupa</h3><ul>
+        <li>Nenhuma esteira roda os testes antes de publicar</li>
+        <li>Nunca passou por teste de invasão</li>
+        <li>Faltam manuais de operação e registro de decisões</li>
+      </ul></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 5. Conexão -->
+<section class="slide">
+  <p class="kicker">2 · Conexão</p>
+  <h2 class="title">Encaixa na estrutura, não na linguagem</h2>
+  <div class="body">
+    <div class="fit">
+      <div><span class="chip good">Encaixa</span><b>Microsserviços</b><span class="t">Entra como mais um serviço, sem ser quebrado</span></div>
+      <div><span class="chip warn">Com ajustes</span><b>Kubernetes da AWS</b><span class="t">Já roda em contêiner; falta o pacote de implantação da casa</span></div>
+      <div><span class="chip warn">Com ajustes</span><b>API Gateway</b><span class="t">As 28 funções da API já estão no formato que o gateway importa</span></div>
+      <div><span class="chip warn">Com migração</span><b>Banco de dados</b><span class="t">Volume pequeno; sai do Google para a AWS em São Paulo</span></div>
+      <div><span class="chip danger">Não encaixa</span><b>Linguagem</b><span class="t">Escrito em .NET; o time trabalha com Node</span></div>
+      <div><span class="chip danger">Não encaixa</span><b>Outros sistemas</b><span class="t">Isolado hoje: pessoas fixas no código, relatório por e-mail</span></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 6. Absorção -->
+<section class="slide">
+  <p class="kicker">3 · Absorção</p>
+  <h2 class="title">Esforço médio, em quatro frentes</h2>
+  <div class="body">
+    <div class="bars">
+      <div class="lab">Pessoas<small>Transferência e capacitação .NET</small></div><div class="track"><i style="width:33%"></i></div><div class="val">Baixo</div>
+      <div class="lab">Segurança e LGPD<small>Permissões, auditoria, pentest</small></div><div class="track"><i style="width:66%"></i></div><div class="val">Médio</div>
+      <div class="lab">Mudança para a AWS<small>Cluster, banco, gateway, esteira</small></div><div class="track"><i style="width:100%"></i></div><div class="val">Alto</div>
+      <div class="lab">Integração<small>Cadastros de RH e CRM</small></div><div class="track"><i style="width:66%"></i></div><div class="val">Médio</div>
+    </div>
+    <div class="total-line"><span>Absorção como um todo</span><span>Esforço médio</span></div>
+    <p class="legend">Baixo: ajuste pontual, sem mudar a arquitetura · Médio: trabalho dedicado, com mudança de código ou infraestrutura · Alto: trabalho extenso, que atravessa o sistema</p>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 7. Alteração -->
+<section class="slide">
+  <p class="kicker">4 · Alteração</p>
+  <h2 class="title">Fácil de mudar; o processo de entrega é o gargalo</h2>
+  <div class="body">
+    <p class="answer">Baixo para quem conhece .NET <span class="chip warn">Baixo a médio</span></p>
+    <div class="cols">
+      <div><h3>Facilita</h3><ul>
+        <li>Regras de negócio no código, não escondidas no banco</li>
+        <li>Testes protegem contra regressões</li>
+        <li>Dívidas conhecidas e priorizadas no backlog</li>
+      </ul></div>
+      <div><h3>Dificulta</h3><ul>
+        <li>3 de cada 25 publicações foram desfeitas</li>
+        <li>Sem homologação nem controle de versões</li>
+        <li>Time Node: cerca do dobro do esforço no início</li>
+      </ul></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 8. Vale a pena -->
+<section class="slide">
+  <p class="kicker">5 · Vale a pena?</p>
+  <h2 class="title">Adaptar exige bem menos esforço que reescrever</h2>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <h3>Esforço, uma única vez</h3>
+        <div class="bars" style="grid-template-columns: 30mm 1fr 34mm;">
+          <div class="lab">Absorver</div><div class="track"><i style="width:66%"></i></div><div class="val">Médio</div>
+          <div class="lab">Reescrever</div><div class="track"><i class="alt" style="width:100%"></i></div><div class="val">Alto</div>
+        </div>
+        <p class="note" style="margin-top:5mm">Reescrever em Node significa refazer também as telas e os testes, com risco de regressão.</p>
+      </div>
+      <div>
+        <h3>Depois de absorvido</h3>
+        <table class="mini">
+          <tr><td>Sustentação contínua (parte do tempo de uma pessoa)</td><td>Baixo</td></tr>
+          <tr><td>Operação na nuvem (cabe no cluster existente)</td><td>Baixo</td></tr>
+          <tr><td>Integração por eventos (opcional, uma vez)</td><td>Baixo</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 9. Riscos e decisão -->
+<section class="slide">
+  <p class="kicker">Decisão</p>
+  <h2 class="title">Investir e adaptar, com quatro condições</h2>
+  <div class="body">
+    <div class="cols">
+      <div><h3>Riscos</h3><ul>
+        <li><b>Conhecimento:</b> uma pessoa fez 93% do sistema</li>
+        <li><b>LGPD:</b> dados de clientes nos EUA, sem prazo de descarte</li>
+        <li><b>Segurança:</b> todos podem alterar e exportar tudo</li>
+        <li><b>Agenda:</b> módulo novo do fornecedor no 1º tri/2027</li>
+      </ul></div>
+      <div><h3>Condições</h3><ol class="steps">
+        <li>Transferência de conhecimento e direito de uso no contrato</li>
+        <li>Permissões, auditoria, pentest e dados no Brasil antes de ampliar o uso</li>
+        <li>Duas pessoas do time como donas do produto</li>
+        <li>Congelar o módulo novo até a migração terminar</li>
+      </ol></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 10. Base -->
+<section class="slide dark">
+  <p class="kicker">Base do diagnóstico</p>
+  <h2 class="title">32 data requests: código real, demais respostas simuladas</h2>
+  <div class="body">
+    <div class="stack">
+      <div style="width:40.6%;background:#7f2ec9">13 · Repositório</div>
+      <div style="width:25%;background:#5a85cb">8 · Repositório + mock</div>
+      <div style="width:31.3%;background:#ee7c38">10 · Mock</div>
+      <div style="width:3.1%;background:#626262">1</div>
+    </div>
+    <p class="note" style="color:#b8b8b8">Cenário de teste para calibrar o método. O item restante (padrões de tecnologia) foi informado pelo adquirente. Com o retorno real do fornecedor, os números de esforço serão revistos.</p>
+    <p style="font-size:12pt;margin-top:8mm;color:#fff">Para a versão definitiva: ADRs e padrões obrigatórios, tamanho e perfil real do time, contrato de aquisição e confirmação das premissas de nuvem.</p>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt="" style="filter:invert(1)"><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+</body>
+</html>

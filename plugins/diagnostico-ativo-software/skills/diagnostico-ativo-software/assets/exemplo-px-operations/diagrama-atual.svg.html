@@ -1,0 +1,76 @@
+<figure>
+<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" font-size="13" role="img" aria-label="Arquitetura reconstruída do px-operations">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d8d8d"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ee7c38"/></marker>
+  </defs>
+  <g fill="#fff" stroke="#b8b8b8" stroke-width="1.25">
+    <rect x="24" y="16" width="224" height="56" rx="8"/>
+    <rect x="268" y="16" width="224" height="56" rx="8"/>
+    <rect x="512" y="16" width="224" height="56" rx="8"/>
+    <rect x="24" y="104" width="468" height="56" rx="8"/>
+  </g>
+  <rect x="24" y="192" width="712" height="144" rx="8" fill="#f2eafa" stroke="#7f2ec9" stroke-width="2"/>
+  <g fill="#fff" stroke="#b8b8b8" stroke-width="1.25">
+    <rect x="40" y="228" width="158" height="72" rx="8"/>
+    <rect x="214" y="228" width="158" height="72" rx="8"/>
+    <rect x="388" y="228" width="158" height="72" rx="8"/>
+    <rect x="562" y="228" width="158" height="72" rx="8"/>
+    <rect x="268" y="368" width="224" height="72" rx="8"/>
+    <rect x="512" y="368" width="224" height="72" rx="8"/>
+  </g>
+  <rect x="24" y="368" width="224" height="72" rx="8" fill="#fff" stroke="#ee7c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g fill="none" stroke="#8d8d8d" stroke-width="1.25">
+    <path d="M136 72V102" marker-end="url(#a)"/>
+    <path d="M380 72V102" marker-end="url(#a)"/>
+    <path d="M492 132H624V74" marker-end="url(#a)"/>
+    <path d="M258 160V190" marker-end="url(#a)"/>
+    <path d="M198 264H212" marker-end="url(#a)"/>
+    <path d="M372 264H386" marker-end="url(#a)"/>
+    <path d="M562 264H548" marker-end="url(#a)"/>
+    <path d="M641 300V366" marker-end="url(#a)"/>
+    <path d="M380 336V366" marker-end="url(#a)"/>
+  </g>
+  <path d="M136 336V366" fill="none" stroke="#ee7c38" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#w)"/>
+  <g text-anchor="middle" fill="#121212" font-weight="600">
+    <text x="136" y="40">Colaborador BRQ</text>
+    <text x="380" y="40">Cliente do projeto</text>
+    <text x="624" y="40">Microsoft Entra ID</text>
+    <text x="258" y="128">Front-end: Blazor WebAssembly + nginx</text>
+    <text x="119" y="252">Api</text>
+    <text x="293" y="252">Application</text>
+    <text x="467" y="252">Domain</text>
+    <text x="641" y="252">Infrastructure</text>
+    <text x="136" y="392">Sistemas corporativos</text>
+    <text x="380" y="392">Coletor OpenTelemetry</text>
+    <text x="624" y="392">Cloud SQL PostgreSQL</text>
+  </g>
+  <text x="40" y="216" fill="#7f2ec9" font-weight="600">API ASP.NET Core · Cloud Run</text>
+  <g text-anchor="middle" fill="#626262" font-size="11.5">
+    <text x="136" y="60">Navegador, login no Entra ID</text>
+    <text x="380" y="60">Formulário NPS, sem login</text>
+    <text x="624" y="60">Tokens só para membros</text>
+    <text x="258" y="148">Cloud Run · CSP e cabeçalhos de segurança · proxy de /api</text>
+    <text x="119" y="272">Controllers REST</text><text x="119" y="288">Autenticação JWT</text>
+    <text x="293" y="272">Casos de uso</text><text x="293" y="288">Consultas e views</text>
+    <text x="467" y="272">Agregados e regras</text><text x="467" y="288">Projetos, NPS, RAG</text>
+    <text x="641" y="272">EF Core, Npgsql</text><text x="641" y="288">Repositórios</text>
+    <text x="136" y="412">RH, CRM, barramento</text><text x="136" y="428">Sem integração hoje</text>
+    <text x="380" y="412">Sidecar no Cloud Run</text><text x="380" y="428">Traces e métricas OTLP</text>
+    <text x="624" y="412">us-central1, instância zonal</text><text x="624" y="428">8 migrations EF Core</text>
+  </g>
+  <g fill="#626262" font-size="11.5">
+    <text x="558" y="124" text-anchor="middle">login OIDC</text>
+    <text x="268" y="180">HTTPS com token</text>
+    <text x="40" y="324">Dependências apontam para o Domain, verificadas por 12 testes de arquitetura</text>
+    <text x="146" y="356">ausente</text>
+  </g>
+  <g font-size="11.5">
+    <rect x="24" y="464" width="14" height="10" rx="2" fill="#f2eafa" stroke="#7f2ec9" stroke-width="1.5"/>
+    <text x="46" y="473" fill="#626262">Serviço principal</text>
+    <rect x="170" y="464" width="14" height="10" rx="2" fill="#fff" stroke="#ee7c38" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="192" y="473" fill="#626262">Integração inexistente hoje</text>
+  </g>
+</svg>
+<figcaption>Arquitetura reconstruída a partir do código: 4 camadas no servidor e 2 serviços no Cloud Run.</figcaption>
+</figure>
