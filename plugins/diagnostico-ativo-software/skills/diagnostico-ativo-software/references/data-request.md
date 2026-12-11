@@ -65,10 +65,9 @@ O que cada entregável mais precisa (além dos Mínimos):
 
 | Entregável | Itens que mais pesam |
 |---|---|
-| Parecer executivo | DR-15, 17, 26, 28, 32 (qualidade, entrega, time, requisitos, agenda) |
-| Relatório técnico | DR-02, 03, 04, 07, 10, 12, 24, 27 (arquitetura, dados, integrações, segurança) |
-| Apresentação | Os mesmos do parecer |
-| Relatório de transição | DR-04, 06, 07, 08, 09, 12, 27, 28, 32 (infra atual, ambientes, dados e volume, LGPD, integrações, RNF com RTO/RPO, janelas do negócio) |
+| 1. Relatório técnico | Todos; pesam mais DR-02, 03, 04, 07, 10, 12, 15, 17, 24, 27 (arquitetura, dados, integrações, testes, entrega, segurança) |
+| 2. Executivo e de transição | Parte 1 (decisão): DR-15, 17, 26, 28, 32 (qualidade, entrega, time, requisitos, agenda). Parte 2 (fases): DR-04, 06, 07, 08, 09, 12, 27, 28, 32 (infra atual, ambientes, dados e volume, LGPD, integrações, RNF com RTO/RPO, janelas do negócio) |
+| 3. Apresentação | Os mesmos dos dois relatórios; não usa nada que não esteja neles |
 
 ## Como cobrar o que falta
 
@@ -76,7 +75,7 @@ Quando o DR chega incompleto, a skill prepara a segunda rodada em `cobranca-dr.m
 
 1. **Ordem por impacto.** Mínimos primeiro, depois Essenciais, depois Recomendados. Dentro do nível, os que alimentam mais perguntas e entregáveis vêm antes.
 2. **Uma pergunta por item, fechada.** Diga o que se quer e em que formato. Ruim: "Mandem a documentação de infra". Bom: "DR-04: enviem os Dockerfiles e os arquivos de deploy usados em produção (Terraform, Helm ou scripts), ou confirmem que não existem."
-3. **Por que importa, em uma linha.** "Sem isso, o relatório de transição não consegue dizer quantas peças sobem em produção."
+3. **Por que importa, em uma linha.** "Sem isso, a parte de transição não consegue dizer quantas peças sobem em produção."
 4. **Parcial e contradição também se cobram.** Item parcial: peça só o que faltou. Resposta que o código contradiz: mostre a divergência e peça confirmação.
 5. **Nunca sugira a resposta.** A pergunta não traz o valor esperado (nada de "confirmem que são 16 migrations").
 

@@ -1,13 +1,12 @@
-# Diagnóstico de ativo de software (skill para Claude) · v1.2
+# Diagnóstico de ativo de software (skill para Claude) · v2.0
 
-Skill que transforma um **Data Request preenchido** e o **código-fonte** de um sistema de terceiros em quatro entregáveis no design system BRQ:
+Skill que transforma um **Data Request preenchido** e o **código-fonte** de um sistema de terceiros em três artefatos no design system BRQ, pensados para aquisições de software (maturidade da solução e compatibilidade com o ecossistema de quem compra):
 
-1. **Parecer executivo** (Word, .docx): linguagem de negócio, para quem decide.
-2. **Relatório técnico** (Word, .docx): evidências, com o data request e o arquivo de cada achado.
-3. **Apresentação** (PowerPoint, .pptx, e PDF): 10 slides 16:9 com o consolidado.
-4. **Relatório de transição** (Word, .docx): as-is, to-be e as fases para chegar lá, com entregas, critérios de início e de saída e plano de retorno.
+1. **Relatório técnico** (Word, .docx): o mais completo. Maturidade e compatibilidade, só na camada técnica, com todos os data requests, as-is e to-be. É a base de evidência dos outros dois.
+2. **Relatório executivo e de transição** (Word, .docx): parte 1, a decisão em linguagem de negócio (vale a pena?); parte 2, as fases para chegar ao destino, com entregas, critérios de início e de saída e plano de retorno.
+3. **Apresentação** (PowerPoint, .pptx): cerca de 12 slides em narrativa, com anotações do apresentador.
 
-Todos respondem às mesmas cinco perguntas: qual é a qualidade do projeto, consigo conectar ao meu ecossistema, consigo absorver e com qual esforço, qual o esforço para alterar, e vale a pena. Usam as lentes do Gartner (TIME, Pace-Layered e opções de modernização). O esforço aparece só em níveis (Baixo, Médio, Alto), sem valores em dinheiro nem prazos.
+Juntos respondem às mesmas cinco perguntas: qual é a qualidade do projeto, consigo conectar ao meu ecossistema, consigo absorver e com qual esforço, qual o esforço para alterar, e vale a pena. Usam as lentes do Gartner (TIME, Pace-Layered e opções de modernização). O esforço aparece só em níveis (Baixo, Médio, Alto), sem valores em dinheiro nem prazos.
 
 ## Como funciona
 
@@ -15,7 +14,7 @@ Todos respondem às mesmas cinco perguntas: qual é a qualidade do projeto, cons
 - Com o DR incompleto, lista o que falta por impacto e redige as perguntas de segunda rodada para o fornecedor.
 - Varre tudo, confronta o DR com o código e registra cada fato com a origem.
 - O que faltar vira **lacuna sinalizada** no relatório, nunca um dado inventado.
-- Gera os relatórios em Word e a apresentação em PowerPoint, todos editáveis, e a apresentação também em PDF. Na entrega vão só esses arquivos.
+- Gera os relatórios em Word e a apresentação em PowerPoint, todos editáveis. Na entrega vão só esses três arquivos, sem PDF.
 
 ## Instalação
 
@@ -38,7 +37,7 @@ Como plugin:
 
 Ou manualmente: descompacte o zip em `~/.claude/skills/`.
 
-Requisitos para o render: **Node.js** (gera os .docx e o .pptx; as dependências são instaladas pelo `npm` na primeira execução) e **Microsoft Edge ou Google Chrome** (capa e diagramas do Word, medição dos slides e PDF da apresentação). A apresentação usa a fonte Inter do Google Fonts, então o render precisa de internet; sem ela, cai para a fonte do sistema. Os .docx e o .pptx usam Arial, presente em qualquer Office. Em macOS/Linux, o `render.sh` usa `python3`.
+Requisitos para o render: **Node.js** (gera os .docx e o .pptx; as dependências são instaladas pelo `npm` na primeira execução) e **Microsoft Edge ou Google Chrome** (capa e diagramas do Word, medição dos slides e PDFs de conferência na pasta de trabalho). A apresentação usa a fonte Inter do Google Fonts, então o render precisa de internet; sem ela, cai para a fonte do sistema. Os .docx e o .pptx usam Arial, presente em qualquer Office.
 
 ## Uso
 
@@ -56,7 +55,7 @@ diagnostico-ativo-software/
 │   ├── data-request.md       os 32 itens do DR, nível mínimo/essencial/recomendado e como cobrar
 │   ├── perguntas.md          réguas de nota, encaixe, esforço, Gartner, riscos
 │   ├── metodo.md             como varrer o DR, os anexos e o repositório
-│   ├── entregaveis.md        estrutura seção a seção dos quatro documentos
+│   ├── entregaveis.md        estrutura seção a seção dos três artefatos
 │   └── componentes.md        classes CSS e trechos de HTML
 ├── assets/
 │   ├── modelo-data-request.xlsx  DR em branco para enviar ao fornecedor
@@ -71,9 +70,9 @@ diagnostico-ativo-software/
 
 ## Exemplo
 
-`assets/exemplo-px-operations/` traz os quatro documentos de um caso de teste feito sobre o repositório público [dsbraz/px-operations](https://github.com/dsbraz/px-operations). O código é real, mas as respostas do fornecedor no DR são simuladas.
+`assets/exemplo-px-operations/` traz os três artefatos de um caso de teste feito sobre o repositório público [dsbraz/px-operations](https://github.com/dsbraz/px-operations). O código é real, mas as respostas do fornecedor no DR são simuladas.
 
-## Limitações da v1.2
+## Limitações da v2.0
 
 - Não compila nem executa o código do ativo, e a cobertura de testes só aparece se vier no DR.
 - Sem as ADRs do adquirente, a aderência é medida contra ADRs simuladas, e os relatórios dizem isso.

@@ -1,7 +1,7 @@
 {
     "name":  "diagnostico-ativo-software",
-    "description":  "Diagnóstico de ativo de software: Data Request + código viram parecer executivo, relatório técnico e relatório de transição em Word e apresentação em PowerPoint e PDF (design system BRQ). Inclui modelo de DR em branco.",
-    "version":  "1.2.0",
+    "description":  "Diagnóstico de ativo de software para aquisições: Data Request + código viram relatório técnico completo e relatório executivo e de transição em Word, e apresentação narrativa em PowerPoint (design system BRQ). Inclui modelo de DR em branco.",
+    "version":  "2.0.0",
     "author":  {
                    "name":  "cmelo-brq"
                }

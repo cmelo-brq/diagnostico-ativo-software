@@ -1,12 +1,13 @@
 ﻿<#
 .SYNOPSIS
-  Gera os entregáveis do diagnóstico: relatórios em Word (.docx) e apresentação em PowerPoint (.pptx) e PDF.
+  Gera os três entregáveis do diagnóstico: dois relatórios em Word (.docx) e a apresentação em PowerPoint (.pptx).
 .DESCRIPTION
-  Lê executivo.html, tecnico.html, transicao.html e apresentacao.html de -WorkDir e troca cada marcador
-  <!--DIAGRAM:arquivo--> pelo conteúdo do arquivo (na mesma pasta).
-  executivo, tecnico e transicao viram .docx com render-docx.js (Node.js; o navegador rasteriza capa
-  e diagramas). apresentacao vira .pptx editável (render-pptx.js) e PDF de slides (Edge ou Chrome headless).
-  Nenhum HTML é escrito em -OutDir.
+  Lê tecnico.html, executivo-transicao.html e apresentacao.html de -WorkDir. Os marcadores
+  <!--DIAGRAM:arquivo--> são trocados pelo conteúdo do arquivo (na mesma pasta).
+  tecnico e executivo-transicao viram .docx com render-docx.js (Node.js; o navegador rasteriza capa
+  e diagramas). apresentacao vira .pptx editável com render-pptx.js.
+  Em -OutDir ficam só o .docx e o .pptx. Para conferência visual, cada HTML também é impresso em
+  PDF na pasta de trabalho (conferencia-<nome>.pdf), nunca na entrega.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts/render.ps1 -WorkDir C:\t\diag -OutDir C:\entrega -Asset "meu-sistema"
 #>
@@ -31,16 +32,17 @@ if (-not $Browser) {
   if (-not $Browser) { throw 'Edge ou Chrome não encontrado. Informe o executável com -Browser.' }
 }
 
+# nome do HTML na pasta de trabalho -> arquivo entregue e conversor
 $docs = [ordered]@{
-  'executivo'    = "1 - Parecer executivo - $Asset.docx"
-  'tecnico'      = "2 - Relatorio tecnico - $Asset.docx"
-  'transicao'    = "4 - Relatorio de transicao - $Asset.docx"
-  'apresentacao' = "3 - Apresentacao - $Asset.pdf"
+  'tecnico'             = @{ out = "1 - Relatorio tecnico - $Asset.docx";                   conv = 'render-docx.js' }
+  'executivo-transicao' = @{ out = "2 - Relatorio executivo e de transicao - $Asset.docx"; conv = 'render-docx.js' }
+  'apresentacao'        = @{ out = "3 - Apresentacao - $Asset.pptx";                        conv = 'render-pptx.js' }
 }
 
 $build = Join-Path $env:TEMP ('diag-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Force $build, $OutDir | Out-Null
 $OutDir = (Resolve-Path $OutDir).Path
+$WorkDir = (Resolve-Path $WorkDir).Path
 
 # Word e PowerPoint: render-docx.js e render-pptx.js (Node). Instala as dependências na primeira execução.
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js não encontrado: é necessário para gerar os .docx e o .pptx.' }
@@ -54,13 +56,13 @@ try {
   foreach ($name in $docs.Keys) {
     $src = Join-Path $WorkDir "$name.html"
     if (-not (Test-Path $src)) { "pulado: $name.html não existe"; continue }
-    if ($docs[$name].EndsWith('.docx')) {
-      $out = Join-Path $OutDir $docs[$name]
-      if (Test-Path $out) { Remove-Item $out }
-      & node (Join-Path $PSScriptRoot 'render-docx.js') $src $out --assets $assets --browser $Browser | Out-Null
-      if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) { throw "Falha ao gerar $($docs[$name])." }
-      "$($docs[$name]): $([math]::Round((Get-Item $out).Length / 1KB)) KB"
-    }
+    $out = Join-Path $OutDir $docs[$name].out
+    if (Test-Path $out) { Remove-Item $out }
+    & node (Join-Path $PSScriptRoot $docs[$name].conv) $src $out --assets $assets --browser $Browser | Out-Null
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) { throw "Falha ao gerar $($docs[$name].out)." }
+    "$($docs[$name].out): $([math]::Round((Get-Item $out).Length / 1KB)) KB"
+
+    # PDF de conferência na pasta de trabalho (não é entregável)
     $html = [IO.File]::ReadAllText($src, [Text.Encoding]::UTF8)
     $html = [regex]::Replace($html, '<!--DIAGRAM:([^>]+?)-->', {
       param($m)
@@ -70,23 +72,14 @@ try {
     })
     $tmp = Join-Path $build "$name.html"
     [IO.File]::WriteAllText($tmp, $html, $utf8)
-    # .docx: também imprime o HTML em PDF na pasta de trabalho, só para conferência visual
-    $pdf = if ($docs[$name].EndsWith('.docx')) { Join-Path (Resolve-Path $WorkDir) "conferencia-$name.pdf" } else { Join-Path $OutDir $docs[$name] }
+    $pdf = Join-Path $WorkDir "conferencia-$name.pdf"
     if (Test-Path $pdf) { Remove-Item $pdf }
     $url = 'file:///' + ($tmp -replace '\\', '/')
-    $p = Start-Process -FilePath $Browser -Wait -PassThru -NoNewWindow `
+    $null = Start-Process -FilePath $Browser -Wait -PassThru -NoNewWindow `
       -RedirectStandardError (Join-Path $build "$name.log") `
       -ArgumentList @('--headless=new', '--disable-gpu', '--no-pdf-header-footer',
                       '--virtual-time-budget=15000', "--print-to-pdf=`"$pdf`"", "`"$url`"")
-    if (-not (Test-Path $pdf)) { throw "Falha ao gerar $(Split-Path $pdf -Leaf) (código $($p.ExitCode))." }
-    if (-not $docs[$name].EndsWith('.docx')) { "$($docs[$name]): $([math]::Round((Get-Item $pdf).Length / 1KB)) KB" }
-    if ($name -eq 'apresentacao') {
-      $pptx = Join-Path $OutDir "3 - Apresentacao - $Asset.pptx"
-      if (Test-Path $pptx) { Remove-Item $pptx }
-      & node (Join-Path $PSScriptRoot 'render-pptx.js') $src $pptx --assets $assets --browser $Browser | Out-Null
-      if ($LASTEXITCODE -ne 0 -or -not (Test-Path $pptx)) { throw 'Falha ao gerar a apresentação em .pptx.' }
-      "3 - Apresentacao - $Asset.pptx: $([math]::Round((Get-Item $pptx).Length / 1KB)) KB"
-    }
+    if (-not (Test-Path $pdf)) { "aviso: PDF de conferência de $name não foi gerado" }
   }
 } finally {
   Remove-Item -Recurse -Force $build -ErrorAction SilentlyContinue

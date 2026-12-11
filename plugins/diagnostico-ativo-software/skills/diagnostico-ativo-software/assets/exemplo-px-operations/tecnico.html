@@ -22,19 +22,25 @@ figcaption { font-size: 8.5pt; color: #626262; margin-top: 2mm; } .answer, h3 { 
   </div>
   <dl class="cover-meta">
     <div><dt>Data</dt><dd>10 dez 2026</dd></div>
-    <div><dt>Base</dt><dd>32 data requests · repositório main</dd></div>
+    <div><dt>Base</dt><dd>32 data requests · maturidade e compatibilidade</dd></div>
     <div><dt>Destino</dt><dd>AWS · EKS · API Gateway</dd></div>
   </dl>
   <div class="cover-bar"></div>
 </section>
 
 <section class="verdict">
-  <p class="label">Veredito técnico</p>
-  <p class="headline">Ativo sólido, absorção de complexidade média.</p>
-  <p>Monólito modular em Clean Architecture, com camadas verificadas por testes e contrato OpenAPI publicado. As lacunas estão na governança em volta do código: autorização, auditoria, CI/CD, residência de dados e acoplamento ao Google Cloud. Esforço de absorção: médio, concentrado na migração para a AWS.</p>
+  <p class="label">Parecer técnico · maturidade e compatibilidade</p>
+  <p class="headline">Maduro no código, compatível com ajustes; absorção técnica de esforço médio.</p>
+  <p>Monólito modular em Clean Architecture, com camadas verificadas por testes e contrato OpenAPI publicado. A maturidade cai na governança em volta do código: autorização, auditoria, CI/CD, residência de dados e documentação de operação. A compatibilidade com o ecossistema AWS é alta na estrutura e baixa na linguagem. Este relatório cobre só a camada técnica e sustenta o relatório executivo e de transição, onde estão a decisão de investir e as fases.</p>
 </section>
 
-<h2 class="no-num">Respostas e evidências</h2>
+<div class="kpis">
+  <div class="kpi"><p class="k-label">Maturidade</p><p class="k-value">3,5 de 5</p><p class="k-note">Código forte; entrega e operação fracas</p></div>
+  <div class="kpi"><p class="k-label">Compatibilidade</p><p class="k-value">4 de 6</p><p class="k-note">Pontos de encaixe; 1 exceção (linguagem)</p></div>
+  <div class="kpi"><p class="k-label">Esforço técnico</p><p class="k-value">Médio</p><p class="k-note">13 componentes, 12 entregas</p></div>
+</div>
+
+<h2 class="no-num">Maturidade e compatibilidade em uma página</h2>
 <table>
   <thead><tr><th style="width:20%">Pergunta</th><th>Resposta técnica</th><th style="width:15%">Resultado</th><th style="width:17%">DRs</th></tr></thead>
   <tbody>
@@ -42,9 +48,10 @@ figcaption { font-size: 8.5pt; color: #626262; margin-top: 2mm; } .answer, h3 { 
     <tr><td><strong>2. Conexão</strong></td><td>OpenAPI 3 com 28 caminhos e 40 operações, importável no API Gateway; Entra ID; sem mensageria; dados mestres fixos no código</td><td><span class="chip warn">Média</span></td><td class="dr">02 07 10–12 24 27 29</td></tr>
     <tr><td><strong>3. Absorção</strong></td><td>13 componentes avaliados: 7 de dificuldade baixa, 4 média e 2 alta; 12 entregas no plano</td><td><span class="chip warn">Esforço médio</span></td><td class="dr">04 06 08 09 17 20–22 26 28 31</td></tr>
     <tr><td><strong>4. Alteração</strong></td><td>Camadas isoladas e testes de integração reais; sem homologação, sem versionamento de release, 12% de deploys revertidos</td><td><span class="chip warn">Baixa a média</span></td><td class="dr">13 15 17–19 26 30 32</td></tr>
-    <tr><td><strong>5. Vale a pena</strong></td><td>Replataformar e refatorar (TIME: Invest). Reescrita em Node com esforço alto</td><td><span class="chip good">Sim</span></td><td class="dr">28–32</td></tr>
   </tbody>
 </table>
+
+<p class="small muted">A pergunta "Vale a pena?" e a decisão de investir estão no relatório executivo e de transição, que usa este relatório como base.</p>
 
 <!-- ============ INVENTÁRIO ============ -->
 <h2 class="no-num page-break">Inventário do ativo</h2>
@@ -319,6 +326,70 @@ figcaption { font-size: 8.5pt; color: #626262; margin-top: 2mm; } .answer, h3 { 
 <figcaption>Proposta de destino. Premissas não confirmadas: RDS, Secrets Manager com External Secrets, ADOT e Helm como padrão da casa (DR-29).</figcaption>
 </figure>
 
+<h3>Decisões do to-be</h3>
+<table>
+  <thead><tr><th style="width:18%">Camada</th><th>Decisão</th><th style="width:12%">ADR</th><th style="width:16%">Base</th></tr></thead>
+  <tbody>
+    <tr><td>Execução</td><td>Deployment no EKS existente, namespace próprio, 2 réplicas, implantação por Helm</td><td class="dr">02</td><td><span class="chip warn">Premissa</span></td></tr>
+    <tr><td>Borda</td><td>Amazon API Gateway importando o OpenAPI, autorizador JWT e throttling; rotas públicas e de health sem autorizador</td><td class="dr">03</td><td><span class="chip good">DR-29</span></td></tr>
+    <tr><td>Front-end</td><td>Estáticos em S3 com CloudFront; CSP pela política de cabeçalhos do CloudFront</td><td class="dr">03</td><td><span class="chip warn">Premissa</span></td></tr>
+    <tr><td>Identidade</td><td>Entra ID mantido, com app roles: leitura, gestão e administração de NPS</td><td class="dr">04 05</td><td><span class="chip good">DR-24</span></td></tr>
+    <tr><td>Dados</td><td>RDS PostgreSQL em sa-east-1, com TLS e backups automáticos</td><td class="dr">06 07</td><td><span class="chip warn">Premissa</span></td></tr>
+    <tr><td>Segredos</td><td>Secrets Manager entregue ao pod por External Secrets</td><td class="dr">08</td><td><span class="chip warn">Premissa</span></td></tr>
+    <tr><td>Observabilidade</td><td>Coletor ADOT enviando a CloudWatch e X-Ray, com alertas</td><td class="dr">09</td><td><span class="chip warn">Premissa</span></td></tr>
+    <tr><td>Entrega</td><td>Esteira da casa com build .NET, testes, varredura de imagem e promoção homologação → produção</td><td class="dr">10</td><td><span class="chip good">DR-29</span></td></tr>
+    <tr><td>Linguagem</td><td>.NET 10 mantido como exceção formal ao padrão Node.js</td><td class="dr">01</td><td><span class="chip danger">Exceção</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Catálogo de integrações do to-be</h3>
+<table>
+  <thead><tr><th style="width:17%">Integração</th><th style="width:15%">Sentido</th><th>Padrão e dados</th><th style="width:15%">Autenticação</th><th style="width:12%">Situação</th><th style="width:9%">Fase</th></tr></thead>
+  <tbody>
+    <tr><td>Entra ID</td><td>Sistema → Entra</td><td>OIDC no front; JWT validado no gateway e na API; papéis no token</td><td>OIDC</td><td><span class="chip good">Adaptar</span></td><td>0</td></tr>
+    <tr><td>API Gateway</td><td>Usuários → sistema</td><td>Todas as 40 operações pelo gateway; formulário público com throttling próprio</td><td>JWT; token do convite</td><td><span class="chip warn">Construir</span></td><td>2</td></tr>
+    <tr><td>RH</td><td>RH → sistema</td><td>Consulta de pessoas e áreas por API, com cache local; substitui <code>TeamRoster</code></td><td>OAuth2 cliente</td><td><span class="chip warn">Construir</span></td><td>4</td></tr>
+    <tr><td>CRM</td><td>CRM → sistema</td><td>Consulta de clientes e centros de entrega; substitui <code>DeliveryCenter</code></td><td>OAuth2 cliente</td><td><span class="chip warn">Construir</span></td><td>4</td></tr>
+    <tr><td>Relatório de NPS</td><td>Sistema → consumidores</td><td>Consulta pela API, com papel de administração de NPS; substitui o CSV por e-mail</td><td>JWT com papel</td><td><span class="chip warn">Construir</span></td><td>4</td></tr>
+    <tr><td>Observabilidade</td><td>Sistema → AWS</td><td>Traces e métricas OTLP para o coletor ADOT</td><td>Função do pod</td><td><span class="chip good">Reconfigurar</span></td><td>1</td></tr>
+    <tr><td>Eventos (opcional)</td><td>Sistema → EventBridge</td><td>Publicar "NPS respondido" com outbox; sem consumidor definido hoje</td><td>Função do pod</td><td><span class="chip info">Opcional</span></td><td>4</td></tr>
+  </tbody>
+</table>
+<p class="small muted">Os contratos das APIs de RH e CRM não vieram no DR: o padrão (consulta com cache local) é premissa e depende da documentação dessas APIs.</p>
+
+<h3>Requisitos que o to-be precisa atender</h3>
+<table>
+  <thead><tr><th style="width:28%">Requisito</th><th>Valor</th><th style="width:28%">Como o to-be atende</th></tr></thead>
+  <tbody>
+    <tr><td>Disponibilidade</td><td>99,5% em horário comercial <span class="tag-mock">simulado</span></td><td>2 réplicas no EKS; probes de saúde</td></tr>
+    <tr><td>Retorno após falha</td><td>Até 4 horas <span class="tag-mock">simulado</span></td><td>Reimplantação pela esteira; banco gerenciado</td></tr>
+    <tr><td>Perda máxima de dados</td><td>1 dia <span class="tag-mock">simulado</span></td><td>Backup automático diário do RDS, com restauração testada</td></tr>
+    <tr><td>Residência de dados</td><td>Dados pessoais no Brasil (LGPD)</td><td>RDS em sa-east-1</td></tr>
+    <tr><td>Acesso</td><td>Papéis e trilha de auditoria</td><td>App roles e interceptor de auditoria</td></tr>
+  </tbody>
+</table>
+
+<h3>Do as-is ao to-be: o que muda</h3>
+<p>Dos 13 componentes, dois são mantidos, sete reconfigurados e quatro construídos. A coluna Fase liga cada mudança às fases do relatório executivo e de transição.</p>
+<table>
+  <thead><tr><th style="width:17%">Componente</th><th style="width:24%">As-is</th><th>To-be</th><th style="width:14%">Mudança</th><th style="width:8%">Fase</th></tr></thead>
+  <tbody>
+    <tr><td>Código da aplicação</td><td>.NET 10, Clean Architecture</td><td>Mesmo código, com papéis e auditoria</td><td><span class="chip good">Manter</span></td><td>0</td></tr>
+    <tr><td>Contrato da API</td><td>OpenAPI gerado no build</td><td>Importado no API Gateway</td><td><span class="chip good">Manter</span></td><td>2</td></tr>
+    <tr><td>Autorização</td><td>Todo membro pode tudo</td><td>App roles do Entra ID</td><td><span class="chip danger">Construir</span></td><td>0</td></tr>
+    <tr><td>Auditoria</td><td>Inexistente</td><td>Registro de quem alterou o quê</td><td><span class="chip danger">Construir</span></td><td>0</td></tr>
+    <tr><td>Esteira</td><td>Scripts manuais</td><td>Esteira da casa com testes e varredura</td><td><span class="chip warn">Reconfigurar</span></td><td>1</td></tr>
+    <tr><td>Empacotamento</td><td>Cloud Run, imagem como root</td><td>Helm no EKS, imagem não-root</td><td><span class="chip warn">Reconfigurar</span></td><td>1</td></tr>
+    <tr><td>Segredos</td><td>Secret Manager do Google</td><td>Secrets Manager com External Secrets</td><td><span class="chip warn">Reconfigurar</span></td><td>1</td></tr>
+    <tr><td>Observabilidade</td><td>OTel ao Google, sem alertas</td><td>ADOT, CloudWatch e X-Ray, com alertas</td><td><span class="chip warn">Reconfigurar</span></td><td>1</td></tr>
+    <tr><td>Banco de dados</td><td>Cloud SQL us-central1</td><td>RDS sa-east-1</td><td><span class="chip warn">Reconfigurar</span></td><td>2</td></tr>
+    <tr><td>Borda e proxy</td><td>nginx, confia em 1 proxy</td><td>CloudFront e API Gateway; cadeia de proxies refeita</td><td><span class="chip warn">Reconfigurar</span></td><td>2</td></tr>
+    <tr><td>Front-end</td><td>nginx no Cloud Run</td><td>S3 com CloudFront</td><td><span class="chip warn">Reconfigurar</span></td><td>2</td></tr>
+    <tr><td>Dados mestres</td><td>Listas fixas no código</td><td>Cadastros de RH e CRM</td><td><span class="chip danger">Construir</span></td><td>4</td></tr>
+    <tr><td>Relatório de NPS</td><td>CSV por e-mail</td><td>Consulta pela API</td><td><span class="chip danger">Construir</span></td><td>4</td></tr>
+  </tbody>
+</table>
+
 <h3>Plano de absorção</h3>
 <table>
   <thead><tr><th style="width:5%">#</th><th style="width:16%">Frente</th><th>Entrega</th><th style="width:15%">Depende de</th><th style="width:11%">Esforço</th></tr></thead>
@@ -420,20 +491,8 @@ figcaption { font-size: 8.5pt; color: #626262; margin-top: 2mm; } .answer, h3 { 
   </tbody>
 </table>
 
-<!-- ============ 05 VALE A PENA ============ -->
-<h2>Vale a pena?</h2>
-<p class="answer">Sim: replataformar e refatorar, sem reconstruir. <span class="chip good">TIME: Invest</span></p>
-<table>
-  <thead><tr><th style="width:24%">Lente</th><th style="width:22%">Classificação</th><th>Justificativa</th></tr></thead>
-  <tbody>
-    <tr><td>Modelo TIME (Gartner)</td><td>Invest</td><td>Adequação técnica alta; as lacunas são de governança, não de base</td></tr>
-    <tr><td>Pace-Layered</td><td>Sistema de diferenciação</td><td>Apoia processos próprios (saúde de projeto e NPS) com regras específicas</td></tr>
-    <tr><td>Modernização</td><td>Replataformar e refatorar</td><td>Absorver: esforço médio. Reescrever em Node: esforço alto, com risco de regressão funcional</td></tr>
-    <tr><td>Requisitos (DR-28)</td><td>Modestos</td><td>~150 usuários, 99,5% em horário comercial, RTO de 4 h e RPO de 24 h: cabem em 2 réplicas no cluster existente e no backup padrão do RDS</td></tr>
-  </tbody>
-</table>
-
-<h3>Riscos</h3>
+<!-- ============ RISCOS TÉCNICOS ============ -->
+<h2 class="no-num">Riscos técnicos</h2>
 <table>
   <thead><tr><th>Risco</th><th style="width:13%">Probabilidade</th><th style="width:10%">Impacto</th><th style="width:34%">Mitigação</th></tr></thead>
   <tbody>
@@ -443,7 +502,6 @@ figcaption { font-size: 8.5pt; color: #626262; margin-top: 2mm; } .answer, h3 { 
     <tr><td>Não conformidade com a LGPD</td><td>Média</td><td>Alto</td><td>Migrar para sa-east-1; RIPD e retenção com o jurídico</td></tr>
     <tr><td>Rate limit do formulário público errado atrás da nova borda</td><td>Média</td><td>Médio</td><td>Refazer <code>ForwardedHeaders</code> com a cadeia real de proxies e testar</td></tr>
     <tr><td>Regressão em produção</td><td>Alta</td><td>Médio</td><td>Esteira com testes obrigatórios e homologação</td></tr>
-    <tr><td>Conflito com o roadmap do fornecedor</td><td>Média</td><td>Médio</td><td>Congelar o módulo novo até o fim da migração</td></tr>
   </tbody>
 </table>
 

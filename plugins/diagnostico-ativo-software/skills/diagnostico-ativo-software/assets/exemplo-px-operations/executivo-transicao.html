@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diagnóstico px-operations · Relatório executivo e de transição</title>
+<link rel="stylesheet" href="brq-report.css">
+<style>@page { @top-right { content: "Diagnóstico px-operations · Relatório executivo e de transição"; } } .answer, h3 { break-after: avoid; } thead { display: table-header-group; } tr { break-inside: avoid; }</style>
+</head>
+<body>
+
+<section class="cover">
+  <img class="logo" src="logo-brq.svg" alt="BRQ">
+  <div class="cover-main">
+    <p class="eyebrow">Diagnóstico de ativo de software</p>
+    <h1>px-operations</h1>
+    <p class="doc-type">Relatório executivo e de transição</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Data</dt><dd>10 dez 2026</dd></div>
+    <div><dt>Base</dt><dd>32 data requests · decisão e caminho</dd></div>
+    <div><dt>Destino</dt><dd>AWS · Kubernetes · API Gateway</dd></div>
+  </dl>
+  <div class="cover-bar"></div>
+</section>
+
+<section class="verdict">
+  <p class="label">Parecer</p>
+  <p class="headline">Pode ser absorvido, com condições.</p>
+  <p>É um software bem construído, que se conecta à sua arquitetura sem precisar ser reescrito. O esforço não está no código: está em trazê-lo para o seu padrão de nuvem, segurança e LGPD, e em preparar um time que hoje não trabalha com a linguagem dele. A transição acontece em cinco fases, sem big bang, com caminho de volta até a produção estabilizar na AWS.</p>
+  <p class="small">A primeira parte deste relatório responde se vale a pena; a segunda, como chegar lá. A evidência técnica de cada afirmação está no relatório técnico.</p>
+</section>
+
+<div class="kpis">
+  <div class="kpi"><p class="k-label">Qualidade</p><p class="k-value">3,5 de 5</p><p class="k-note">Bem construído, pouco automatizado</p></div>
+  <div class="kpi"><p class="k-label">Esforço para absorver</p><p class="k-value">Médio</p><p class="k-note">Uma única vez; o maior peso é a nuvem</p></div>
+  <div class="kpi"><p class="k-label">Transição</p><p class="k-value">5 fases</p><p class="k-note">12 entregas; uma única virada de nuvem</p></div>
+</div>
+
+<h2 class="no-num">Parte 1 · A decisão</h2>
+<h3>As respostas</h3>
+<div class="qa">
+  <div class="qa-row"><div class="qa-n">1</div><div class="qa-q">Qual é a qualidade do projeto?</div><div class="qa-a">Boa. É organizado e tem muitos testes automáticos. Faltam automação na entrega, documentos de operação e uma verificação de segurança independente.</div><div class="qa-s"><span class="chip good">Boa</span></div></div>
+  <div class="qa-row"><div class="qa-n">2</div><div class="qa-q">Consigo conectar ao meu ecossistema?</div><div class="qa-a">Sim. As APIs já estão no formato do seu gateway. Hoje ele não conversa com nenhum sistema: ligá-lo ao RH e ao CRM faz parte do esforço de absorção.</div><div class="qa-s"><span class="chip warn">Sim, com ajustes</span></div></div>
+  <div class="qa-row"><div class="qa-n">3</div><div class="qa-q">Consigo absorver? Qual o esforço?</div><div class="qa-a">Sim, com esforço médio em quatro frentes: levar para a AWS, fechar lacunas de segurança e LGPD, integrar aos cadastros da casa e capacitar o time.</div><div class="qa-s"><span class="chip warn">Esforço médio</span></div></div>
+  <div class="qa-row"><div class="qa-n">4</div><div class="qa-q">Qual o esforço para alterar o software?</div><div class="qa-a">Baixo para quem conhece .NET. O seu time Node vai precisar de capacitação e de uma esteira que teste antes de publicar.</div><div class="qa-s"><span class="chip warn">Baixo a médio</span></div></div>
+  <div class="qa-row"><div class="qa-n">5</div><div class="qa-q">Vale a pena?</div><div class="qa-a">Sim. Adaptar exige esforço médio; reescrever, alto. E o principal risco (conhecimento concentrado em uma pessoa) tem solução conhecida.</div><div class="qa-s"><span class="chip good">Sim</span></div></div>
+</div>
+
+<!-- ============ O ATIVO ============ -->
+<h2 class="no-num page-break">O ativo em uma página</h2>
+<p>O px-operations é o sistema interno de gestão da operação de projetos. Ele reúne em um só lugar o cadastro dos projetos, o acompanhamento semanal da saúde de cada um e a pesquisa de satisfação dos clientes (NPS), do disparo do convite até o painel de resultados.</p>
+
+<table>
+  <thead><tr><th style="width:22%">Módulo</th><th>Para que serve</th><th style="width:28%">Quem usa</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Projetos e marcos</strong></td><td>Cadastro dos projetos (tipo, centro de entrega, datas, situação de renovação) e dos marcos de cada um, com visão em calendário</td><td>Gestão de projetos</td></tr>
+    <tr><td><strong>Saúde de projetos</strong></td><td>Registro semanal do farol de cada projeto (verde, amarelo, vermelho), com destaques, plano de ação e oportunidades de expansão</td><td>Gerentes de projeto e diretoria</td></tr>
+    <tr><td><strong>Pesquisa de satisfação (NPS)</strong></td><td>Cadastro de contatos do cliente, disparo de convites com link individual, formulário público, painel de resultados e exportação das respostas</td><td>Relacionamento e diretoria; clientes respondem sem login</td></tr>
+    <tr><td><strong>Time</strong></td><td>Lista de pessoas e áreas usada nos cadastros</td><td>Consulta interna</td></tr>
+  </tbody>
+</table>
+
+<h3>Em números</h3>
+<div class="kpis">
+  <div class="kpi"><p class="k-label">Usuários</p><p class="k-value">~150</p><p class="k-note">Uso interno, picos no fechamento do mês</p></div>
+  <div class="kpi"><p class="k-label">Dados</p><p class="k-value">~180 projetos</p><p class="k-note">~4.000 respostas de NPS; banco de ~1,2 GB</p></div>
+  <div class="kpi"><p class="k-label">Quem construiu</p><p class="k-value">1 pessoa</p><p class="k-note">Fez 93% do código; 2 colaboradores pontuais</p></div>
+</div>
+<div class="kpis">
+  <div class="kpi"><p class="k-label">Tamanho</p><p class="k-value">~12 mil linhas</p><p class="k-note">Código de produção, sem contar os testes</p></div>
+  <div class="kpi"><p class="k-label">Testes automáticos</p><p class="k-value">437</p><p class="k-note">Última execução sem falhas</p></div>
+  <div class="kpi"><p class="k-label">Sistemas conectados</p><p class="k-value">1</p><p class="k-note">Só o login corporativo da Microsoft</p></div>
+</div>
+
+<h2 class="no-num">Situação hoje</h2>
+<p>Como o sistema é operado e mantido antes da absorção.</p>
+<table>
+  <thead><tr><th style="width:20%">Aspecto</th><th style="width:40%">Hoje</th><th>O que isso significa</th></tr></thead>
+  <tbody>
+    <tr><td>Onde roda</td><td>Google Cloud, nos Estados Unidos</td><td>Precisa mudar para a AWS. A mudança também traz os dados para o Brasil, o que a LGPD pede</td></tr>
+    <tr><td>Ambientes</td><td>Só produção e a máquina do desenvolvedor</td><td>Toda mudança chega direto aos usuários, sem teste em um ambiente intermediário</td></tr>
+    <tr><td>Publicação</td><td>Manual, por script. Cerca de 25 publicações desde abril, 3 desfeitas</td><td>Uma em cada oito publicações deu problema</td></tr>
+    <tr><td>Monitoração</td><td>Coleta dados de uso, mas não tem alertas</td><td>Um problema só é percebido quando alguém reclama</td></tr>
+    <tr><td>Incidentes</td><td>2 em 2026: banco fora do ar por 40 minutos e formulário de NPS fora por 2 horas. Sem análise formal</td><td>Volume baixo, mas sem aprendizado registrado</td></tr>
+    <tr><td>Nível de serviço</td><td>Não há acordo. Meta informada: 99,5% em horário comercial, volta em até 4 h, perda de no máximo 1 dia de dados</td><td>Exigências modestas, fáceis de atender no seu ambiente</td></tr>
+    <tr><td>Segurança</td><td>Login corporativo obrigatório e convidados externos bloqueados. Sem perfis de acesso, sem registro de quem alterou o quê, nunca testado por terceiros</td><td>Base boa, mas incompleta para o padrão corporativo</td></tr>
+    <tr><td>Equipe</td><td>1 desenvolvedor sênior em .NET e 2 colaboradores pontuais. Nenhum fornecedor terceiro</td><td>O conhecimento depende de uma pessoa</td></tr>
+    <tr><td>Licenças</td><td>Nenhuma licença paga nem contrato de terceiros</td><td>Nada a transferir além do código e do conhecimento</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 01 QUALIDADE ============ -->
+<h2>Qual é a qualidade do projeto?</h2>
+<p class="answer">Boa: bem construído e testado, mas pouco automatizado. <span class="chip good">3,5 de 5</span></p>
+<p>A qualidade do código está acima da média para um sistema interno feito por uma pessoa. O que puxa a nota para baixo não é o código, mas o que existe em volta dele: como ele é testado antes de publicar, como é operado e como a segurança é verificada.</p>
+
+<table>
+  <thead><tr><th style="width:28%">Aspecto</th><th style="width:16%">Avaliação</th><th>Por quê</th></tr></thead>
+  <tbody>
+    <tr><td>Organização do código</td><td><span class="chip good">Forte</span></td><td>Dividido em camadas independentes. Regras de negócio ficam isoladas da tela e do banco, e um teste automático impede que alguém quebre essa divisão</td></tr>
+    <tr><td>Testes automáticos</td><td><span class="chip good">Forte</span></td><td>437 testes, inclusive contra um banco de dados real. Cobrem regras, telas e integração</td></tr>
+    <tr><td>Regras de desenvolvimento</td><td><span class="chip good">Forte</span></td><td>Escritas e seguidas. As exceções conhecidas estão documentadas, e toda mudança é revisada por um responsável</td></tr>
+    <tr><td>Complexidade</td><td><span class="chip warn">Atenção</span></td><td>A tela da pesquisa de satisfação concentra boa parte da complexidade e é a área mais sensível a mudanças</td></tr>
+    <tr><td>Componentes de terceiros</td><td><span class="chip warn">Atenção</span></td><td>Um componente descontinuado e um em versão de teste. Fácil de resolver, mas precisa entrar no plano</td></tr>
+    <tr><td>Documentação de operação</td><td><span class="chip warn">Parcial</span></td><td>Bom material para desenvolvedores. Faltam manuais de operação, guia de entrada de novas pessoas e registro formal das decisões de arquitetura</td></tr>
+    <tr><td>Automação da entrega</td><td><span class="chip danger">Fraco</span></td><td>Não há esteira que rode os testes antes de publicar. Hoje a qualidade depende de disciplina manual</td></tr>
+    <tr><td>Verificação de segurança</td><td><span class="chip danger">Fraco</span></td><td>Nunca passou por teste de invasão. A análise automática de componentes vulneráveis está configurada, mas não funciona</td></tr>
+  </tbody>
+</table>
+
+<div class="callout"><p><strong>O que isso significa para você.</strong> Você recebe um código em que dá para confiar e evoluir. O investimento vai para o processo em volta dele: esteira automática, documentação de operação e verificação de segurança. Esses pontos já fazem parte do plano de absorção.</p></div>
+
+<!-- ============ 02 CONEXÃO ============ -->
+<h2>Consigo conectar ao meu ecossistema?</h2>
+<p class="answer">Sim. Encaixa na estrutura, não na linguagem. <span class="chip warn">4 de 6 pontos encaixam</span></p>
+<table>
+  <thead><tr><th style="width:26%">Ponto de encaixe</th><th style="width:18%">Situação</th><th>Em uma frase</th></tr></thead>
+  <tbody>
+    <tr><td>Microsserviços</td><td><span class="chip good">Encaixa</span></td><td>Entra como mais um serviço, sem precisar ser quebrado em partes</td></tr>
+    <tr><td>Kubernetes da AWS</td><td><span class="chip warn">Com ajustes</span></td><td>Já roda em contêiner e já tem verificação de saúde; precisa do pacote de implantação da casa</td></tr>
+    <tr><td>API Gateway da AWS</td><td><span class="chip warn">Com ajustes</span></td><td>As 28 funções da API já estão descritas no formato que o gateway importa</td></tr>
+    <tr><td>Banco de dados</td><td><span class="chip warn">Com migração</span></td><td>Mesmo tipo de banco usado na AWS; volume pequeno; sai do Google e vai para São Paulo</td></tr>
+    <tr><td>Linguagem (Node.js)</td><td><span class="chip danger">Não encaixa</span></td><td>Foi escrito em .NET; o time precisa de capacitação ou de uma exceção ao padrão</td></tr>
+    <tr><td>Outros sistemas</td><td><span class="chip danger">Não encaixa</span></td><td>Hoje é isolado: lista de pessoas fixa no código e relatório enviado por e-mail</td></tr>
+  </tbody>
+</table>
+
+<h3>O que precisa ser feito para conectar</h3>
+<ol>
+  <li><strong>Publicar a API no gateway</strong> com o login corporativo já usado hoje, mantendo aberto apenas o formulário que o cliente responde.</li>
+  <li><strong>Trocar as listas fixas</strong> de pessoas e centros de entrega pelos cadastros oficiais de RH e CRM.</li>
+  <li><strong>Substituir o relatório por e-mail</strong> por uma consulta pela API, que outros sistemas e painéis possam usar.</li>
+  <li><strong>Opcional:</strong> avisar outros sistemas quando algo acontece, por exemplo quando um cliente responde a pesquisa.</li>
+</ol>
+
+<div class="callout"><p><strong>O que isso significa para você.</strong> A parte difícil de integrar, que é ter uma API bem descrita, já está pronta. O trabalho está em ligar o sistema aos cadastros da casa. A diferença de linguagem não impede a conexão: é uma questão de quem vai manter o sistema, tratada na pergunta 4.</p></div>
+
+<!-- ============ 03 ABSORÇÃO ============ -->
+<h2>Consigo absorver? Qual o esforço?</h2>
+<p class="answer">Sim, com esforço médio, em quatro frentes. <span class="chip warn">Esforço médio</span></p>
+<table>
+  <thead><tr><th style="width:24%">Frente</th><th>O que precisa acontecer</th><th style="width:14%">Esforço</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Pessoas</strong></td><td>Transferir o conhecimento do autor e capacitar o time em .NET</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td><strong>Segurança e LGPD</strong></td><td>Perfis de acesso, registro de quem alterou o quê, teste de invasão e adequação dos dados pessoais</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td><strong>Mudança para a AWS</strong></td><td>Cluster, banco em São Paulo, gateway, esteira automática, monitoração com alertas e ambiente de homologação</td><td><span class="chip danger">Alto</span></td></tr>
+    <tr><td><strong>Integração</strong></td><td>Usar os cadastros oficiais de RH e CRM</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr class="total"><td>Absorção como um todo</td><td></td><td><span class="chip warn">Médio</span></td></tr>
+  </tbody>
+</table>
+
+<h3>O que entra em cada frente</h3>
+<div class="two-col">
+  <div>
+    <p><strong>Pessoas.</strong> Sessões com o autor sobre as regras de negócio e a operação; pareamento nas primeiras mudanças; capacitação de duas pessoas do time em .NET. É a frente de menor esforço, mas a de maior risco se for deixada para depois.</p>
+    <p><strong>Segurança e LGPD.</strong> Criar perfis (quem pode ver, alterar, apagar e exportar), registrar cada alteração com autor e data, contratar teste de invasão no ambiente novo e documentar com o jurídico a base legal e o prazo de guarda dos dados pessoais.</p>
+  </div>
+  <div>
+    <p><strong>Mudança para a AWS.</strong> É a frente mais pesada pelo volume, não pela dificuldade: são sete entregas, quase todas simples, como pacote de implantação, banco em São Paulo, gateway, esteira, segredos, monitoração e homologação.</p>
+    <p><strong>Integração.</strong> Trocar as listas fixas de pessoas e centros de entrega pelos cadastros oficiais e expor o relatório de satisfação pela API. Depende das APIs de RH e CRM estarem disponíveis.</p>
+  </div>
+</div>
+
+<h3>Ordem recomendada</h3>
+<ol>
+  <li><strong>Contrato e conhecimento.</strong> Garantir a transferência de conhecimento e os direitos sobre o código antes de qualquer outra coisa.</li>
+  <li><strong>Segurança básica.</strong> Perfis de acesso e registro de alterações ainda no ambiente atual, porque protegem os dados desde já.</li>
+  <li><strong>Ambiente na AWS.</strong> Homologação e esteira primeiro, depois produção e o banco em São Paulo.</li>
+  <li><strong>Teste de invasão</strong> no ambiente novo, antes de abrir o formulário público na nova borda.</li>
+  <li><strong>Integração</strong> com RH e CRM, quando o sistema já estiver estável na AWS.</li>
+  <li><strong>Desligar o Google Cloud</strong> depois de um ciclo completo de uso no ambiente novo.</li>
+</ol>
+<p class="small muted"><strong>Escala de esforço.</strong> Baixo: ajuste pontual, sem mudar a arquitetura. Médio: trabalho dedicado de uma frente, com mudanças de código ou de infraestrutura. Alto: trabalho extenso, que atravessa várias partes do sistema ou depende de outras áreas.</p>
+
+<!-- ============ 04 ALTERAÇÃO ============ -->
+<h2>Qual o esforço para alterar o software?</h2>
+<p class="answer">Baixo para quem conhece .NET; médio para o seu time no começo. <span class="chip warn">Baixo a médio</span></p>
+<p>Depois da absorção, o sistema precisa continuar evoluindo: um módulo de alocação de pessoas já está no planejamento do fornecedor. A tabela mostra o esforço típico de cada tipo de mudança, considerando um time que já conhece o sistema.</p>
+<table>
+  <thead><tr><th style="width:34%">Tipo de mudança</th><th style="width:14%">Esforço</th><th>Por quê</th></tr></thead>
+  <tbody>
+    <tr><td>Ajustar uma regra de negócio existente</td><td><span class="chip good">Baixo</span></td><td>As regras ficam em um lugar só e têm testes que avisam se algo quebrar</td></tr>
+    <tr><td>Nova tela ou novo relatório</td><td><span class="chip good">Baixo</span></td><td>A biblioteca de componentes visuais é própria e reaproveitável</td></tr>
+    <tr><td>Mudança na tela da pesquisa de satisfação</td><td><span class="chip warn">Médio</span></td><td>É a parte mais complexa do sistema; o próprio fornecedor planeja reorganizá-la</td></tr>
+    <tr><td>Novo módulo, como alocação de pessoas</td><td><span class="chip warn">Médio</span></td><td>A estrutura comporta novos módulos sem mexer nos existentes</td></tr>
+    <tr><td>Trocar banco de dados ou nuvem</td><td><span class="chip warn">Médio</span></td><td>O acesso ao banco está isolado em uma camada; a nuvem só aparece nos scripts de implantação</td></tr>
+    <tr><td>Reescrever partes em Node</td><td><span class="chip danger">Alto</span></td><td>Exige refazer telas, regras e testes; só faz sentido se houver decisão de padronizar a linguagem</td></tr>
+  </tbody>
+</table>
+<div class="two-col">
+  <div>
+    <h3>O que facilita</h3>
+    <ul>
+      <li>Partes independentes: mudar uma afeta pouco as outras.</li>
+      <li>Regras de negócio no código, não escondidas no banco.</li>
+      <li>Testes protegem contra regressões.</li>
+      <li>Dívidas técnicas conhecidas, listadas e priorizadas.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>O que dificulta</h3>
+    <ul>
+      <li>3 de cada 25 publicações tiveram de ser desfeitas.</li>
+      <li>Não há homologação nem controle de versões publicadas.</li>
+      <li>Conhecimento concentrado em uma pessoa.</li>
+      <li>No início, o time Node deve precisar de cerca do dobro do esforço, até a capacitação fazer efeito.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 05 VALE A PENA ============ -->
+<h2>Vale a pena?</h2>
+<p class="answer">Sim: adaptar exige bem menos esforço que reescrever. <span class="chip good">Investir</span></p>
+<table>
+  <thead><tr><th style="width:26%">Opção</th><th style="width:13%">Esforço</th><th>Vantagens</th><th>Desvantagens</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Absorver e adaptar</strong> (recomendada)</td><td><span class="chip warn">Médio</span></td><td>Aproveita um código de boa qualidade e já em uso; entra no padrão de nuvem e segurança</td><td>Sistema em .NET em um time Node; exige capacitação</td></tr>
+    <tr><td>Manter como está</td><td><span class="chip good">Baixo</span></td><td>Nenhum trabalho imediato</td><td>Dados fora do Brasil, fora do padrão de nuvem e de segurança, dependente de uma pessoa</td></tr>
+    <tr><td>Reescrever em Node</td><td><span class="chip danger">Alto</span></td><td>Linguagem única no time</td><td>Refaz telas, regras e testes; risco de perder comportamentos que hoje funcionam</td></tr>
+  </tbody>
+</table>
+
+<h3>Depois de absorvido</h3>
+<table>
+  <thead><tr><th style="width:32%">Item</th><th style="width:16%">Esforço</th><th>Observação</th></tr></thead>
+  <tbody>
+    <tr><td>Sustentação contínua</td><td><span class="chip good">Baixo</span></td><td>Parte do tempo de uma pessoa; uso interno, cerca de 150 usuários</td></tr>
+    <tr><td>Operação na nuvem</td><td><span class="chip good">Baixo</span></td><td>Cabe em 2 réplicas no cluster que você já tem</td></tr>
+    <tr><td>Integração por eventos (opcional)</td><td><span class="chip good">Baixo</span></td><td>Avisar outros sistemas, por exemplo quando um cliente responde a pesquisa</td></tr>
+  </tbody>
+</table>
+
+<h3>Na visão do Gartner</h3>
+<p>O ativo é <strong>Invest</strong> no modelo TIME, um <strong>sistema de diferenciação</strong> na estratégia em camadas, e a modernização indicada é <strong>replataformar e refatorar</strong>, não reconstruir.</p>
+<table>
+  <thead><tr><th style="width:24%">Lente</th><th style="width:22%">Classificação</th><th>Justificativa</th></tr></thead>
+  <tbody>
+    <tr><td>Modelo TIME (Gartner)</td><td>Invest</td><td>Adequação técnica alta; as lacunas são de governança, não de base</td></tr>
+    <tr><td>Pace-Layered</td><td>Sistema de diferenciação</td><td>Apoia processos próprios (saúde de projeto e NPS) com regras específicas</td></tr>
+    <tr><td>Modernização</td><td>Replataformar e refatorar</td><td>Absorver: esforço médio. Reescrever em Node: esforço alto, com risco de regressão funcional</td></tr>
+    <tr><td>Requisitos (DR-28)</td><td>Modestos</td><td>~150 usuários, 99,5% em horário comercial, RTO de 4 h e RPO de 24 h: cabem em 2 réplicas no cluster existente e no backup padrão do RDS</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ RISCOS ============ -->
+<h2 class="no-num">Riscos para o negócio</h2>
+<table>
+  <thead><tr><th>Risco</th><th style="width:13%">Chance</th><th style="width:11%">Impacto</th><th style="width:36%">O que fazer</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Conhecimento em uma pessoa.</strong> Um único desenvolvedor fez 93% do sistema</td><td><span class="chip warn">Média</span></td><td><span class="chip danger">Alto</span></td><td>Transferência de conhecimento no contrato; duas pessoas do time como donas do produto</td></tr>
+    <tr><td><strong>Time sem experiência em .NET.</strong> O time que vai receber trabalha com Node</td><td><span class="chip danger">Alta</span></td><td><span class="chip danger">Alto</span></td><td>Capacitação planejada e pareamento com o autor nas primeiras mudanças</td></tr>
+    <tr><td><strong>Alteração indevida de dados.</strong> Qualquer funcionário logado pode alterar, apagar e exportar tudo, sem registro</td><td><span class="chip warn">Média</span></td><td><span class="chip danger">Alto</span></td><td>Perfis de acesso e registro de alterações antes de ampliar o uso</td></tr>
+    <tr><td><strong>LGPD.</strong> Contatos de clientes estão nos Estados Unidos, sem prazo de descarte nem base legal documentada</td><td><span class="chip warn">Média</span></td><td><span class="chip danger">Alto</span></td><td>Migrar os dados para São Paulo; definir base legal e prazo de guarda com o jurídico</td></tr>
+    <tr><td><strong>Erro em produção.</strong> Publicação manual, sem homologação</td><td><span class="chip danger">Alta</span></td><td><span class="chip warn">Médio</span></td><td>Esteira com testes obrigatórios e ambiente de homologação</td></tr>
+    <tr><td><strong>Agenda.</strong> O fornecedor planeja um módulo novo para o 1º trimestre de 2027</td><td><span class="chip warn">Média</span></td><td><span class="chip warn">Médio</span></td><td>Congelar o módulo novo até a migração terminar</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ DECISÃO ============ -->
+<h2 class="no-num">Decisão recomendada</h2>
+<p><strong>Investir no ativo e adaptá-lo</strong>, com quatro condições:</p>
+<table>
+  <thead><tr><th style="width:44%">Condição</th><th style="width:22%">Quando</th><th>Quem conduz (sugestão)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1.</strong> Incluir no contrato a transferência de conhecimento do autor e o direito de uso e modificação do código</td><td>Antes da compra</td><td>Jurídico e compras, com a área de tecnologia</td></tr>
+    <tr><td><strong>2.</strong> Resolver perfis de acesso, registro de alterações, teste de invasão e dados no Brasil</td><td>Antes de ampliar o uso</td><td>Tecnologia e segurança da informação</td></tr>
+    <tr><td><strong>3.</strong> Indicar ao menos duas pessoas do time para assumir o produto e receber capacitação em .NET</td><td>Na compra</td><td>Gestão de tecnologia</td></tr>
+    <tr><td><strong>4.</strong> Combinar com o fornecedor o congelamento do módulo novo até a migração terminar</td><td>Na compra</td><td>Gestão do produto, com o fornecedor</td></tr>
+  </tbody>
+</table>
+
+<h2 class="no-num page-break">Parte 2 · A transição</h2>
+<p class="answer">Cinco fases, do Google Cloud ao ecossistema AWS, sem big bang. <span class="chip warn">Esforço médio</span></p>
+<p>O sistema sai de um ambiente isolado no Google Cloud, sem esteira, sem homologação e sem integração com a casa, e chega a um serviço no cluster EKS, atrás do API Gateway, com dados em São Paulo e cadastros vindos de RH e CRM. A produção muda de nuvem uma única vez, na fase 2, com o ambiente antigo em espera para retorno.</p>
+<h3>A transição em uma página</h3>
+<table>
+  <thead><tr><th style="width:17%">Fase</th><th>Objetivo</th><th style="width:12%">Entregas</th><th style="width:24%">Marco de saída</th><th style="width:11%">Esforço</th></tr></thead>
+  <tbody>
+    <tr><td><strong>0 · Preparação</strong></td><td>Garantir conhecimento e direitos, fechar as lacunas de segurança ainda no ambiente atual e confirmar as premissas do destino</td><td>1, 2, 3</td><td>Papéis e auditoria em produção; premissas confirmadas</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td><strong>1 · Fundação na AWS</strong></td><td>Montar esteira, empacotamento e homologação na AWS, sem tocar a produção</td><td>4, 5, 6, 7</td><td>Homologação na AWS aprovada pelos usuários-chave</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr><td><strong>2 · Migração e virada</strong></td><td>Testar a segurança da nova borda, migrar os dados para São Paulo e virar a produção</td><td>8, 9, 10, 11</td><td>Produção na AWS; Google Cloud em espera</td><td><span class="chip danger">Alto</span></td></tr>
+    <tr><td><strong>3 · Estabilização</strong></td><td>Atravessar um ciclo completo de uso, fechar a LGPD e desligar o Google Cloud</td><td>—</td><td>Google Cloud desligado e dados nos EUA apagados</td><td><span class="chip good">Baixo</span></td></tr>
+    <tr><td><strong>4 · Integração</strong></td><td>Trocar listas fixas pelos cadastros de RH e CRM e expor o relatório de NPS pela API</td><td>12</td><td>Nenhum dado mestre fixo no código</td><td><span class="chip warn">Médio</span></td></tr>
+    <tr class="total"><td>Transição</td><td>Sequência obrigatória; dentro de cada fase, as entregas sem dependência correm em paralelo</td><td>12</td><td></td><td><span class="chip warn">Médio</span></td></tr>
+  </tbody>
+</table>
+<p class="small muted"><strong>Escala de esforço.</strong> Baixo: ajuste pontual, sem mudar a arquitetura. Médio: trabalho dedicado, com mudança de código ou de infraestrutura. Alto: trabalho extenso, que atravessa várias partes do sistema ou depende de outras áreas. O esforço total segue a regra do diagnóstico: uma única fase alta com as demais até médio resulta em médio. As fases não têm datas: o ritmo depende do time alocado.</p>
+
+<h2 class="no-num">De onde para onde</h2>
+<p>O as-is e o to-be completos, com as decisões de arquitetura, o catálogo de integrações e a mudança em cada componente, estão no relatório técnico (seção 03). Em resumo:</p>
+<!--DIAGRAM:diagrama-destino.svg.html-->
+<table>
+  <thead><tr><th style="width:22%">Tema</th><th>Hoje</th><th>Depois da transição</th></tr></thead>
+  <tbody>
+    <tr><td>Onde roda</td><td>Google Cloud, fora do padrão da casa</td><td>Cluster EKS da casa, atrás do API Gateway</td></tr>
+    <tr><td>Dados</td><td>Nos Estados Unidos</td><td>Em São Paulo, como pede a LGPD</td></tr>
+    <tr><td>Acesso</td><td>Qualquer funcionário logado pode tudo, sem registro</td><td>Perfis de acesso e registro de alterações</td></tr>
+    <tr><td>Publicação</td><td>Manual, sem homologação</td><td>Esteira da casa com testes e homologação</td></tr>
+    <tr><td>Outros sistemas</td><td>Isolado; listas fixas no código</td><td>Pessoas e clientes vindos de RH e CRM</td></tr>
+    <tr><td>Linguagem</td><td>.NET</td><td>.NET, como exceção aprovada ao padrão Node</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ ESTRATÉGIA ============ -->
+<h2 class="no-num">Estratégia de transição</h2>
+<p class="answer">Mudar de casa uma vez só, com tudo testado antes e caminho de volta garantido. <span class="chip info">Replataformar e refatorar</span></p>
+<!--DIAGRAM:diagrama-fases.svg.html-->
+
+<h3>Princípios</h3>
+<ol>
+  <li><strong>Segurança antes da mudança.</strong> Papéis e auditoria entram ainda no Google Cloud, porque protegem os dados desde já e reduzem o que muda na virada.</li>
+  <li><strong>Homologação antes de produção.</strong> Nada vai para a produção na AWS sem passar pela homologação na AWS, com a mesma esteira.</li>
+  <li><strong>Uma virada só.</strong> Os dados migram uma vez, com conferência, sem período de escrita nas duas nuvens.</li>
+  <li><strong>Caminho de volta.</strong> O Google Cloud fica em espera até o fim da fase 3; retornar é uma decisão com critério definido antes da virada.</li>
+  <li><strong>Integração depois da estabilidade.</strong> RH e CRM só entram com o sistema estável na AWS, para não somar duas mudanças.</li>
+  <li><strong>Escopo congelado.</strong> O módulo novo planejado pelo fornecedor fica parado até o fim da fase 3.</li>
+</ol>
+
+<h3>Onde cada coisa roda em cada fase</h3>
+<table>
+  <thead><tr><th style="width:16%">Fase</th><th>Produção</th><th>Homologação</th><th>Dados</th><th style="width:22%">Usuários acessam por</th></tr></thead>
+  <tbody>
+    <tr><td>0 · Preparação</td><td>Google Cloud</td><td>Não existe</td><td>us-central1</td><td>Endereço atual</td></tr>
+    <tr><td>1 · Fundação</td><td>Google Cloud</td><td>AWS, com dados de teste</td><td>us-central1</td><td>Endereço atual</td></tr>
+    <tr><td>2 · Virada</td><td>AWS</td><td>AWS</td><td>sa-east-1 (cópia em espera nos EUA)</td><td>Mesmo endereço, nova borda</td></tr>
+    <tr><td>3 · Estabilização</td><td>AWS</td><td>AWS</td><td>sa-east-1; cópia nos EUA apagada ao final</td><td>Mesmo endereço</td></tr>
+    <tr><td>4 · Integração</td><td>AWS</td><td>AWS</td><td>sa-east-1</td><td>Mesmo endereço</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ FASE 0 ============ -->
+<h2 class="no-num page-break">Fase 0 · Preparação</h2>
+<p class="answer">Garantir conhecimento e direitos, e fechar a segurança ainda no ambiente atual. <span class="chip warn">Esforço médio</span></p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th>Entrega</th><th style="width:14%">Depende de</th><th style="width:11%">Esforço</th><th style="width:9%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Transferência de conhecimento do autor (regras de negócio, operação, desvios conhecidos) e capacitação de duas pessoas do time em .NET</td><td>Contrato</td><td><span class="chip good">Baixo</span></td><td class="dr">26</td></tr>
+    <tr><td>2</td><td>App roles do Entra ID (leitura, gestão, administração de NPS) com testes de autorização por endpoint; exportação CSV restrita</td><td>1</td><td><span class="chip warn">Médio</span></td><td class="dr">24</td></tr>
+    <tr><td>3</td><td>Trilha de auditoria das escritas (usuário, data e alteração)</td><td>1</td><td><span class="chip warn">Médio</span></td><td class="dr">24</td></tr>
+  </tbody>
+</table>
+<h3>Também nesta fase</h3>
+<ul>
+  <li>Confirmar com a arquitetura as premissas do to-be: RDS, External Secrets, ADOT, Helm e o padrão de consumo das APIs de RH e CRM.</li>
+  <li>Aprovar a exceção formal de linguagem (.NET no lugar de Node.js).</li>
+  <li>Iniciar o RIPD com o jurídico: base legal, prazo de guarda e exclusão dos dados de contatos e respondentes.</li>
+  <li>Definir o endereço do sistema no to-be. Os convites de NPS já enviados levam o endereço atual no link: mantê-lo, ou redirecionar, evita quebrar respostas pendentes.</li>
+</ul>
+<div class="two-col">
+  <div>
+    <h3>Para começar</h3>
+    <ul class="check">
+      <li>Contrato assinado, com transferência de conhecimento e direito de modificar o código</li>
+      <li>Duas pessoas do time indicadas como donas do produto</li>
+      <li>Acesso ao repositório e ao Google Cloud atual</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Para terminar</h3>
+    <ul class="check">
+      <li>Papéis e auditoria em produção, no Google Cloud</li>
+      <li>Premissas do to-be confirmadas ou trocadas</li>
+      <li>Exceção de linguagem aprovada</li>
+      <li>Time capaz de publicar uma mudança com o autor acompanhando</li>
+    </ul>
+  </div>
+</div>
+<div class="callout"><p><strong>Risco e retorno.</strong> As mudanças desta fase são de código, publicadas no ambiente atual. Se algo der errado, volta-se à versão anterior pelo mesmo script de hoje. O maior risco é atribuir papéis errados e bloquear usuários: a liberação começa pelos usuários-chave.</p></div>
+
+<!-- ============ FASE 1 ============ -->
+<h2 class="no-num">Fase 1 · Fundação na AWS</h2>
+<p class="answer">Montar a casa nova sem mexer na produção. <span class="chip warn">Esforço médio</span></p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th>Entrega</th><th style="width:14%">Depende de</th><th style="width:11%">Esforço</th><th style="width:9%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>4</td><td>Esteira com build .NET, os 437 testes, varredura de imagem e de dependências</td><td>—</td><td><span class="chip good">Baixo</span></td><td class="dr">17 23</td></tr>
+    <tr><td>5</td><td>Helm chart para o EKS: imagem não-root, probes <code>/health/live</code> e <code>/health/ready</code>, autoescala, job de migrations</td><td>4</td><td><span class="chip warn">Médio</span></td><td class="dr">04 07</td></tr>
+    <tr><td>6</td><td>Secrets Manager com External Secrets; coletor ADOT; alertas de disponibilidade e erro</td><td>5</td><td><span class="chip good">Baixo</span></td><td class="dr">20 24</td></tr>
+    <tr><td>7</td><td>Ambiente de homologação na AWS, com banco próprio e dados de teste</td><td>5, 6</td><td><span class="chip good">Baixo</span></td><td class="dr">06</td></tr>
+  </tbody>
+</table>
+<div class="two-col">
+  <div>
+    <h3>Para começar</h3>
+    <ul class="check">
+      <li>Fase 0 concluída</li>
+      <li>Namespace no EKS e conta da esteira liberados pela plataforma</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Para terminar</h3>
+    <ul class="check">
+      <li>Toda mudança passa pela esteira com os testes verdes</li>
+      <li>Homologação aprovada pelos usuários-chave</li>
+      <li>Alertas disparando em teste controlado</li>
+    </ul>
+  </div>
+</div>
+<div class="callout"><p><strong>Risco e retorno.</strong> Nada desta fase atinge a produção. O risco é de ritmo: a esteira e o chart são o primeiro contato do time com .NET em produção, por isso o autor acompanha.</p></div>
+
+<!-- ============ FASE 2 ============ -->
+<h2 class="no-num">Fase 2 · Migração e virada</h2>
+<p class="answer">Testar a nova borda, mover os dados para São Paulo e virar a produção. <span class="chip danger">Esforço alto</span></p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th>Entrega</th><th style="width:14%">Depende de</th><th style="width:11%">Esforço</th><th style="width:9%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>9</td><td>API Gateway: importação do OpenAPI, autorizador JWT, throttling e cadeia de proxies refeita (o rate limit do formulário público depende do IP real)</td><td>5</td><td><span class="chip good">Baixo</span></td><td class="dr">10</td></tr>
+    <tr><td>10</td><td>Front-end em S3 com CloudFront; CSP pela política de cabeçalhos</td><td>9</td><td><span class="chip good">Baixo</span></td><td class="dr">04</td></tr>
+    <tr><td>11</td><td>Pentest na homologação, com a nova borda e o formulário público; correção dos achados antes da virada</td><td>2, 3, 9</td><td><span class="chip good">Baixo</span></td><td class="dr">22</td></tr>
+    <tr><td>8</td><td>RDS PostgreSQL em sa-east-1; ensaio da migração na homologação; migração definitiva na virada</td><td>5</td><td><span class="chip good">Baixo</span></td><td class="dr">07 08</td></tr>
+  </tbody>
+</table>
+<p class="small muted">Cada entrega é de esforço baixo; a fase é alta porque concentra a virada, que envolve dados, borda, endereço e usuários ao mesmo tempo.</p>
+
+<h3>Roteiro da virada</h3>
+<ol>
+  <li><strong>Ensaio.</strong> Repetir na homologação a migração completa com uma cópia dos dados de produção, conferindo contagem de linhas por tabela e as notas de NPS.</li>
+  <li><strong>Aviso.</strong> Comunicar aos usuários a janela da virada, fora dos picos de fechamento do mês.</li>
+  <li><strong>Congelar.</strong> Suspender o uso do sistema e os disparos de NPS.</li>
+  <li><strong>Copiar.</strong> Exportar o banco do Cloud SQL e importar no RDS; aplicar as migrations pelo job do Helm.</li>
+  <li><strong>Conferir.</strong> Repetir a conferência do ensaio; qualquer diferença cancela a virada.</li>
+  <li><strong>Apontar.</strong> Direcionar o endereço do sistema para o CloudFront e o API Gateway.</li>
+  <li><strong>Validar.</strong> Usuários-chave testam o roteiro de aceite; um convite de NPS de teste é respondido de ponta a ponta.</li>
+  <li><strong>Liberar.</strong> Reabrir o uso; o Cloud SQL fica em espera, só leitura.</li>
+</ol>
+<div class="two-col">
+  <div>
+    <h3>Para começar</h3>
+    <ul class="check">
+      <li>Homologação aprovada (fase 1)</li>
+      <li>Pentest sem achado crítico aberto</li>
+      <li>Ensaio da migração sem diferença</li>
+      <li>Critério de retorno aprovado</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Para terminar</h3>
+    <ul class="check">
+      <li>Produção na AWS, com dados em São Paulo</li>
+      <li>Formulário público respondendo pela nova borda</li>
+      <li>Google Cloud em espera, só leitura</li>
+    </ul>
+  </div>
+</div>
+<div class="callout"><p><strong>Risco e retorno.</strong> Se a conferência falhar, a virada é cancelada e a produção segue no Google Cloud. Depois de liberado o uso, voltar significa perder o que foi escrito na AWS; por isso o retorno só vale até a liberação. Depois dela, problemas são corrigidos para a frente.</p></div>
+
+<!-- ============ FASE 3 ============ -->
+<h2 class="no-num">Fase 3 · Estabilização</h2>
+<p class="answer">Atravessar um ciclo completo de uso e só então desligar o Google Cloud. <span class="chip good">Esforço baixo</span></p>
+<ul>
+  <li>Acompanhar um fechamento de mês completo na AWS: carga, alertas, tempos de resposta e disparos de NPS.</li>
+  <li>Testar a restauração de um backup do RDS, para provar a perda máxima de 1 dia de dados.</li>
+  <li>Concluir o RIPD e aplicar a política de retenção e exclusão de dados pessoais.</li>
+  <li>Desligar o Google Cloud e apagar a cópia dos dados nos EUA, com registro da exclusão.</li>
+</ul>
+<div class="two-col">
+  <div>
+    <h3>Para começar</h3>
+    <ul class="check">
+      <li>Virada concluída (fase 2)</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Para terminar</h3>
+    <ul class="check">
+      <li>Um ciclo completo sem incidente grave</li>
+      <li>Restauração de backup testada</li>
+      <li>Google Cloud desligado e dados nos EUA apagados</li>
+      <li>Fornecedor liberado do suporte de transição</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ FASE 4 ============ -->
+<h2 class="no-num">Fase 4 · Integração com o ecossistema</h2>
+<p class="answer">Trocar as listas fixas pelos cadastros da casa e acabar com o CSV por e-mail. <span class="chip warn">Esforço médio</span></p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th>Entrega</th><th style="width:16%">Depende de</th><th style="width:11%">Esforço</th><th style="width:9%">DR</th></tr></thead>
+  <tbody>
+    <tr><td>12</td><td>Pessoas e áreas vindas do RH e clientes e centros de entrega vindos do CRM, com cache local; relatório de NPS exposto pela API com papel de administração</td><td>8; APIs de RH e CRM</td><td><span class="chip warn">Médio</span></td><td class="dr">12 27</td></tr>
+    <tr><td>—</td><td>Opcional: publicar "NPS respondido" no EventBridge com outbox</td><td>12</td><td><span class="chip good">Baixo</span></td><td class="dr">11</td></tr>
+  </tbody>
+</table>
+<h3>Cuidado com os dados existentes</h3>
+<p>Os projetos e respostas já gravados referenciam pessoas e centros de entrega pelos valores das listas fixas. Antes de trocar a fonte, é preciso um de-para entre esses valores e os identificadores de RH e CRM, validado pelas áreas donas dos cadastros.</p>
+<div class="two-col">
+  <div>
+    <h3>Para começar</h3>
+    <ul class="check">
+      <li>Fase 3 concluída</li>
+      <li>APIs de RH e CRM documentadas e com acesso liberado</li>
+      <li>De-para dos cadastros validado</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Para terminar</h3>
+    <ul class="check">
+      <li>Nenhum dado mestre fixo no código</li>
+      <li>CSV por e-mail descontinuado</li>
+      <li>Consumidores do relatório usando a API</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ RISCOS ============ -->
+<h2 class="no-num">Riscos da transição</h2>
+<table>
+  <thead><tr><th>Risco</th><th style="width:9%">Fase</th><th style="width:11%">Chance</th><th style="width:11%">Impacto</th><th style="width:32%">Como tratar</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Saída do autor antes da hora.</strong> O conhecimento está em uma pessoa</td><td>0–3</td><td><span class="chip warn">Média</span></td><td><span class="chip danger">Alto</span></td><td>Suporte do autor no contrato até o fim da fase 3</td></tr>
+    <tr><td><strong>Links de NPS quebrados.</strong> Convites pendentes apontam para o endereço atual</td><td>2</td><td><span class="chip warn">Média</span></td><td><span class="chip warn">Médio</span></td><td>Manter o endereço ou redirecionar; virar sem disparos abertos</td></tr>
+    <tr><td><strong>Rate limit errado.</strong> Com a cadeia de proxies nova, todos os clientes parecem vir do mesmo IP</td><td>2</td><td><span class="chip danger">Alta</span></td><td><span class="chip warn">Médio</span></td><td>Refazer a cadeia de proxies (entrega 9) e testar no pentest</td></tr>
+    <tr><td><strong>Diferença nos dados migrados</strong></td><td>2</td><td><span class="chip good">Baixa</span></td><td><span class="chip danger">Alto</span></td><td>Ensaio na homologação e conferência que cancela a virada</td></tr>
+    <tr><td><strong>Papéis mal atribuídos</strong> bloqueiam usuários</td><td>0</td><td><span class="chip warn">Média</span></td><td><span class="chip warn">Médio</span></td><td>Liberar primeiro aos usuários-chave; matriz de papéis aprovada pelas áreas</td></tr>
+    <tr><td><strong>APIs de RH e CRM indisponíveis</strong> ou sem os dados necessários</td><td>4</td><td><span class="chip warn">Média</span></td><td><span class="chip warn">Médio</span></td><td>A fase 4 não bloqueia as anteriores; manter as listas até lá</td></tr>
+    <tr><td><strong>Módulo novo do fornecedor</strong> mudando o código durante a migração</td><td>0–3</td><td><span class="chip warn">Média</span></td><td><span class="chip warn">Médio</span></td><td>Congelamento acordado em contrato</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ LACUNAS ============ -->
+<h2 class="no-num">O que falta para a versão definitiva</h2>
+<p>Este relatório foi feito em cenário de teste. O código é real, mas 19 dos 32 data requests têm respostas total ou parcialmente simuladas. Para a decisão e o plano deixarem de ser proposta, falta confirmar:</p>
+<table>
+  <thead><tr><th style="width:30%">Item</th><th>Por que importa para a transição</th><th style="width:14%">Origem</th></tr></thead>
+  <tbody>
+    <tr><td>Padrões obrigatórios da casa (ADRs)</td><td>As decisões do to-be marcadas como premissa dependem deles</td><td><span class="dr">DR-29</span> <span class="tag-mock">simulado</span></td></tr>
+    <tr><td>Contratos das APIs de RH e CRM</td><td>Definem o padrão e o esforço da fase 4</td><td>Não pedido no DR</td></tr>
+    <tr><td>Endereço atual e o do to-be</td><td>Decide se os links de NPS continuam válidos depois da virada</td><td><span class="dr">DR-04</span> parcial</td></tr>
+    <tr><td>Volumes reais e picos de uso</td><td>Dimensionam réplicas, RDS e a janela da virada</td><td><span class="dr">DR-08</span> <span class="tag-mock">simulado</span></td></tr>
+    <tr><td>Requisitos de disponibilidade e recuperação</td><td>Definem backup, réplicas e o critério de retorno</td><td><span class="dr">DR-21</span> <span class="dr">DR-28</span> <span class="tag-mock">simulado</span></td></tr>
+    <tr><td>Perfil e tamanho do time que recebe</td><td>Define o ritmo das fases e quanto o autor precisa acompanhar</td><td>Não informado</td></tr>
+    <tr><td>Respostas reais do fornecedor sobre ambientes, dados pessoais, publicações, incidentes e teste de segurança</td><td>Confirmam a nota de qualidade e os riscos da decisão</td><td><span class="dr">DR-06 09 18 21 22</span> <span class="tag-mock">simulado</span></td></tr>
+    <tr><td>Termos do contrato de aquisição e do suporte de transição</td><td>Sustentam o caminho de volta e o risco de saída do autor</td><td>Não informado</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <p><strong>Como ler este relatório.</strong> A nota de qualidade vai de 0 a 5. O esforço é dado em níveis (baixo, médio, alto), sem valores financeiros nem prazos: o ritmo de cada fase depende do time alocado. As 12 entregas das fases são as mesmas do plano de absorção do relatório técnico, que indica a origem de cada afirmação. Dos 32 data requests, 13 foram respondidos pelo próprio código, 8 combinam código e respostas simuladas, 10 são simulados e 1 foi informado pelo adquirente.</p>
+</div>
+
+</body>
+</html>

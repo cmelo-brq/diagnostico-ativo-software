@@ -12,17 +12,18 @@ Cada regra veio de uma correção do usuário durante a calibração. Siga todas
   - **Médio:** trabalho dedicado de uma frente, com mudanças de código ou de infraestrutura.
   - **Alto:** trabalho extenso, que atravessa várias partes do sistema ou depende de outras áreas.
 - **Lacunas visíveis.** Item do DR ausente ou parcial aparece como lacuna, com o ID: "Não informado (DR-21)". Uma resposta que dependa só de lacunas recebe o chip `info` "Sem base" em vez de uma nota.
-- **Premissas declaradas.** O que não veio do DR nem do código e foi assumido (ex.: o adquirente usa RDS) é escrito como premissa e listado em "O que falta para o parecer definitivo".
+- **Premissas declaradas.** O que não veio do DR nem do código e foi assumido (ex.: o adquirente usa RDS) é escrito como premissa e listado em "O que falta para a versão definitiva" (relatório executivo e de transição) e nas Limitações do técnico.
 - **ADRs.** Com as ADRs reais do adquirente, meça a aderência a elas. Sem elas, derive ADRs do ecossistema informado e marque a tabela como **simulada**.
 - **Código vence o DR.** Quando o DR disser uma coisa e o código outra, use o código e registre a divergência como achado no anexo.
-- **Gartner.** Sempre inclua as três lentes (TIME, Pace-Layered, opções de modernização). No executivo, em um parágrafo de linguagem simples; no técnico, numa tabela.
+- **Gartner.** Sempre inclua as três lentes (TIME, Pace-Layered, opções de modernização). Ficam no relatório executivo e de transição, na seção "Vale a pena?": um parágrafo de linguagem simples e a tabela das lentes. O técnico não traz as lentes nem a decisão de investir.
 - **Fricção organizacional separada da técnica.** Ex.: linguagem diferente da do time não impede a conexão técnica; é tratada em "alterar" e nos riscos.
 
 ## Linguagem
 
-- **Executivo:** linguagem de negócio. Sem siglas técnicas sem explicação (troque "CI/CD" por "esteira que testa antes de publicar", "RBAC" por "perfis de acesso", "pentest" por "teste de invasão"). Cada pergunta termina com o quadro "O que isso significa para você".
+- **Técnico:** só a camada técnica (maturidade e compatibilidade), com DR em toda linha de achado. É o mais completo e sustenta os outros dois: nada aparece no executivo ou na apresentação sem estar no técnico.
+- **Executivo e de transição:** linguagem de negócio. Sem siglas técnicas sem explicação (troque "CI/CD" por "esteira que testa antes de publicar", "RBAC" por "perfis de acesso", "pentest" por "teste de invasão"). Cada pergunta termina com o quadro "O que isso significa para você".
 - **Técnico:** preciso, com nome de arquivo, linha, pacote e versão. Cada linha de tabela de achados tem a coluna DR.
-- **Apresentação:** uma ideia por slide, título que já é a conclusão, no máximo ~6 itens por slide.
+- **Apresentação:** narrativa em arco (ponto de partida → o que encontramos → o que muda → vale a pena → o caminho → decisão), uma ideia por slide, título que já é a conclusão, no máximo ~6 itens por slide e anotação do apresentador em cada slide.
 - Português do Brasil, frases curtas, voz ativa. Números no formato brasileiro (1.809; 3,5).
 
 ## Privacidade
@@ -33,8 +34,8 @@ Cada regra veio de uma correção do usuário durante a calibração. Siga todas
 
 ## Forma
 
-- Na pasta de entrega ficam só os três .docx e a apresentação (.pptx e .pdf). HTML, diagramas, `fatos.md` e os PDFs de conferência ficam na pasta de trabalho.
+- Na pasta de entrega ficam só os dois .docx e o .pptx. Não entregue PDF. HTML, diagramas, `fatos.md` e os PDFs de conferência ficam na pasta de trabalho.
 - Não force quebras de página, exceto antes do anexo e do inventário; quebras forçadas deixam páginas meio vazias. Use `.keep` só em blocos pequenos.
-- Antes de entregar, leia os PDFs de conferência e o da apresentação página por página.
-- Nomes dos arquivos: `1 - Parecer executivo - <ativo>.docx`, `2 - Relatorio tecnico - <ativo>.docx`, `3 - Apresentacao - <ativo>.pptx` e `.pdf`, `4 - Relatorio de transicao - <ativo>.docx`.
+- Antes de entregar, leia os PDFs de conferência (um por documento, incluindo a apresentação) página por página.
+- Nomes dos arquivos: `1 - Relatorio tecnico - <ativo>.docx`, `2 - Relatorio executivo e de transicao - <ativo>.docx`, `3 - Apresentacao - <ativo>.pptx`.
 - Fonte: Inter (Google Fonts, precisa de internet no render; sem internet cai para a fonte do sistema). A fonte Aspekta do design system BRQ não é embutida, porque a licença dela não foi confirmada.

@@ -41,7 +41,7 @@ KPI "Encaixe na arquitetura" = (Encaixa + Com ajustes + Com migração) **de** t
 
 **Componentes (técnico).** Uma linha por componente (linguagem e sustentação, integração, borda de API, rede/proxy, banco, entrega e ambientes, execução, front-end, limite de taxa, migrations, segredos, observabilidade, imagem…), com hoje × destino e dificuldade **Baixa / Média / Alta**.
 
-**Frentes (executivo e técnico).** Agrupe as entregas em frentes, normalmente: Pessoas, Segurança e LGPD, Mudança para a nuvem de destino, Integração. Cada frente recebe um nível de esforço pela escala de `regras.md`.
+**Frentes (técnico e executivo e de transição).** Agrupe as entregas em frentes, normalmente: Pessoas, Segurança e LGPD, Mudança para a nuvem de destino, Integração. Cada frente recebe um nível de esforço pela escala de `regras.md`.
 
 **Esforço total:**
 - todas as frentes Baixo → **Baixo**;

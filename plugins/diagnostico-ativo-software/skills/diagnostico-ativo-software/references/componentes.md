@@ -5,9 +5,9 @@ Os HTMLs ficam na pasta de trabalho e referenciam `brq-report.css` / `brq-slides
 ```html
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Diagnóstico ATIVO · Parecer executivo</title>
+<title>Diagnóstico ATIVO · Relatório técnico</title>
 <link rel="stylesheet" href="brq-report.css">
-<style>@page { @top-right { content: "Diagnóstico ATIVO · Parecer executivo"; } }
+<style>@page { @top-right { content: "Diagnóstico ATIVO · Relatório técnico"; } }
 .answer, h3 { break-after: avoid; } tr { break-inside: avoid; }</style>
 </head><body>
 ```
@@ -40,7 +40,7 @@ Diagrama em arquivo separado: escreva `diagrama-atual.svg.html` na pasta de trab
 
 ## Slides 16:9 (`brq-slides.css`)
 
-Cada slide é `section.slide`; `section.slide.dark` para fundo escuro. Rodapé: `<img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico ATIVO</span>` (em slide escuro, `style="filter:invert(1)"` no logo).
+Cada slide é `section.slide`; `section.slide.dark` para fundo escuro. Rodapé: `<img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico ATIVO</span>` (em slide escuro, `style="filter:invert(1)"` no logo). Anotação do apresentador: atributo `data-notes="texto"` na `section.slide`; o `render-pptx.js` grava nas anotações do PowerPoint.
 
 | Classe | Uso |
 |---|---|

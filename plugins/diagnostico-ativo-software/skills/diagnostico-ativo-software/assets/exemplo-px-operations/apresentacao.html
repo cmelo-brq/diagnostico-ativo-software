@@ -8,81 +8,78 @@
 <body>
 
 <!-- 1. Capa -->
-<section class="slide dark cover-s">
+<section class="slide dark cover-s" data-notes="Vamos contar em doze slides o que encontramos no px-operations e como trazê-lo para dentro da casa. A base é o código real e as respostas do fornecedor aos 32 itens do Data Request.">
   <div class="ring"></div>
   <img class="logo" src="logo-brq.svg" alt="BRQ">
   <div class="main">
     <p class="kicker">Diagnóstico de ativo de software</p>
     <h1>px-operations</h1>
-    <p class="sub">Pode ser absorvido? Com quanto esforço? Vale a pena?</p>
+    <p class="sub">O que compramos, o que encontramos e como trazer para casa</p>
     <p class="meta">10 de dezembro de 2026 · Base: 32 data requests (cenário de teste) · Destino: AWS, Kubernetes e API Gateway</p>
   </div>
   <div class="bar"></div>
 </section>
 
-<!-- 2. Veredito -->
-<section class="slide">
-  <p class="kicker">Parecer</p>
+<!-- 2. Ponto de partida -->
+<section class="slide" data-notes="Ponto de partida: um sistema que já funciona e tem usuários, mas foi feito fora dos nossos padrões. A pergunta não é se ele funciona, é se dá para trazê-lo para o nosso ecossistema e com quanto esforço.">
+  <p class="kicker">O ponto de partida</p>
+  <h2 class="title">Um sistema pronto, mas fora do seu ecossistema</h2>
+  <div class="body">
+    <div class="kpis">
+      <div class="kpi"><p class="l">O que é</p><p class="v">Saúde e NPS</p><p class="n">Acompanha a saúde dos projetos e a satisfação dos clientes; cerca de 150 usuários</p></div>
+      <div class="kpi"><p class="l">Onde está hoje</p><p class="v">Google Cloud</p><p class="n">Escrito em .NET, publicado à mão, sem conversar com outros sistemas</p></div>
+      <div class="kpi"><p class="l">Para onde vai</p><p class="v">AWS</p><p class="n">Kubernetes da casa, atrás do API Gateway, com o time Node</p></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 3. Resposta curta -->
+<section class="slide" data-notes="A resposta curta vem antes dos detalhes: pode ser absorvido, com condições. O código é bom; o trabalho está em trazê-lo para o nosso padrão de nuvem, segurança e LGPD, em cinco fases.">
+  <p class="kicker">A resposta curta</p>
   <div class="body center">
     <p class="big-verdict">Pode ser absorvido, <em>com condições.</em></p>
-    <p class="lead">Software bem construído, que se conecta à sua arquitetura sem ser reescrito. O esforço está em trazê-lo para o seu padrão de nuvem, segurança e LGPD, e em preparar o time para a linguagem dele.</p>
+    <p class="lead">O código é bom e se conecta à sua arquitetura sem ser reescrito. O esforço está em trazê-lo para o seu padrão de nuvem, segurança e LGPD, em cinco fases, sem big bang.</p>
     <div class="kpis">
-      <div class="kpi"><p class="l">Qualidade</p><p class="v">3,5 de 5</p><p class="n">Bem construído, pouco automatizado</p></div>
+      <div class="kpi"><p class="l">Maturidade</p><p class="v">3,5 de 5</p><p class="n">Código forte, entrega e operação fracas</p></div>
       <div class="kpi"><p class="l">Esforço para absorver</p><p class="v">Médio</p><p class="n">Uma única vez; o maior peso é a nuvem</p></div>
-      <div class="kpi"><p class="l">Encaixe na arquitetura</p><p class="v">4 de 6</p><p class="n">Pontos que encaixam; a linguagem não</p></div>
+      <div class="kpi"><p class="l">Transição</p><p class="v">5 fases</p><p class="n">12 entregas e uma única virada</p></div>
     </div>
   </div>
   <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
 </section>
 
-<!-- 3. As cinco perguntas -->
-<section class="slide">
-  <p class="kicker">Resumo</p>
-  <h2 class="title">Cinco perguntas, cinco respostas</h2>
+<!-- 4. Maturidade -->
+<section class="slide" data-notes="O que encontramos no código. Ele é organizado, tem muitos testes e é fácil de mudar para quem conhece .NET. As fraquezas estão em volta do código: nada testa antes de publicar, nunca houve teste de invasão e o conhecimento está em uma pessoa.">
+  <p class="kicker">O que encontramos · maturidade</p>
+  <h2 class="title">Bem construído e fácil de mudar; falta automação em volta</h2>
   <div class="body">
-    <div class="cards">
-      <div class="card"><div class="n">1</div><p class="q">Qual é a qualidade do projeto?</p><p class="a">Boa. Organizado e com muitos testes automáticos; falta automação na entrega.</p><span class="chip good">Boa</span></div>
-      <div class="card"><div class="n">2</div><p class="q">Consigo conectar ao meu ecossistema?</p><p class="a">Sim. As APIs já estão no formato do gateway; falta ligar ao RH e ao CRM.</p><span class="chip warn">Com ajustes</span></div>
-      <div class="card"><div class="n">3</div><p class="q">Consigo absorver? Qual o esforço?</p><p class="a">Sim, com esforço médio: AWS, segurança, LGPD e capacitação.</p><span class="chip warn">Esforço médio</span></div>
-      <div class="card"><div class="n">4</div><p class="q">Qual o esforço para alterar?</p><p class="a">Baixo para quem conhece .NET; o time Node precisa de capacitação.</p><span class="chip warn">Baixo a médio</span></div>
-      <div class="card"><div class="n">5</div><p class="q">Vale a pena?</p><p class="a">Sim. Adaptar exige esforço médio; reescrever, alto.</p><span class="chip good">Investir</span></div>
-    </div>
-  </div>
-  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
-</section>
-
-<!-- 4. Qualidade -->
-<section class="slide">
-  <p class="kicker">1 · Qualidade</p>
-  <h2 class="title">Bem construído e testado, mas pouco automatizado</h2>
-  <div class="body">
-    <p class="answer">Nota 3,5 de 5 <span class="chip good">Boa</span></p>
     <div class="cols">
       <div><h3>O que está bom</h3><ul>
         <li>Organizado em partes independentes</li>
         <li>437 testes automáticos, inclusive com banco de dados real</li>
-        <li>Regras de desenvolvimento escritas e dívidas técnicas listadas</li>
+        <li>Fácil de alterar para quem conhece .NET</li>
       </ul></div>
       <div><h3>O que preocupa</h3><ul>
         <li>Nenhuma esteira roda os testes antes de publicar</li>
         <li>Nunca passou por teste de invasão</li>
-        <li>Faltam manuais de operação e registro de decisões</li>
+        <li>Uma pessoa fez 93% do sistema</li>
       </ul></div>
     </div>
   </div>
   <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
 </section>
 
-<!-- 5. Conexão -->
-<section class="slide">
-  <p class="kicker">2 · Conexão</p>
+<!-- 5. Compatibilidade -->
+<section class="slide" data-notes="Compatibilidade: a estrutura encaixa no nosso ecossistema. As APIs já estão no formato do gateway e ele já roda em contêiner. O que não encaixa é a linguagem, que pede uma exceção ao padrão Node, e o isolamento dos outros sistemas.">
+  <p class="kicker">O que encontramos · compatibilidade</p>
   <h2 class="title">Encaixa na estrutura, não na linguagem</h2>
   <div class="body">
     <div class="fit">
       <div><span class="chip good">Encaixa</span><b>Microsserviços</b><span class="t">Entra como mais um serviço, sem ser quebrado</span></div>
       <div><span class="chip warn">Com ajustes</span><b>Kubernetes da AWS</b><span class="t">Já roda em contêiner; falta o pacote de implantação da casa</span></div>
-      <div><span class="chip warn">Com ajustes</span><b>API Gateway</b><span class="t">As 28 funções da API já estão no formato que o gateway importa</span></div>
-      <div><span class="chip warn">Com migração</span><b>Banco de dados</b><span class="t">Volume pequeno; sai do Google para a AWS em São Paulo</span></div>
+      <div><span class="chip warn">Com ajustes</span><b>API Gateway</b><span class="t">As funções da API já estão no formato que o gateway importa</span></div>
+      <div><span class="chip warn">Com migração</span><b>Banco de dados</b><span class="t">Volume pequeno; sai dos EUA para São Paulo</span></div>
       <div><span class="chip danger">Não encaixa</span><b>Linguagem</b><span class="t">Escrito em .NET; o time trabalha com Node</span></div>
       <div><span class="chip danger">Não encaixa</span><b>Outros sistemas</b><span class="t">Isolado hoje: pessoas fixas no código, relatório por e-mail</span></div>
     </div>
@@ -90,9 +87,23 @@
   <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
 </section>
 
-<!-- 6. Absorção -->
-<section class="slide">
-  <p class="kicker">3 · Absorção</p>
+<!-- 6. O que muda -->
+<section class="slide" data-notes="Do estado atual ao de destino, olhamos treze componentes. Dois ficam como estão, sete só mudam de configuração e quatro precisam ser construídos: perfis de acesso, registro de alterações e a ligação com RH e CRM.">
+  <p class="kicker">Do as-is ao to-be</p>
+  <h2 class="title">Treze peças: duas ficam, sete se ajustam, quatro nascem</h2>
+  <div class="body">
+    <div class="kpis">
+      <div class="kpi"><p class="l">Manter</p><p class="v">2</p><p class="n">O código da aplicação e o contrato da API</p></div>
+      <div class="kpi"><p class="l">Reconfigurar</p><p class="v">7</p><p class="n">Esteira, empacotamento, segredos, monitoração, banco, borda e front-end</p></div>
+      <div class="kpi"><p class="l">Construir</p><p class="v">4</p><p class="n">Perfis de acesso, registro de alterações, cadastros de RH e CRM, relatório por API</p></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 7. Esforço -->
+<section class="slide" data-notes="O esforço se divide em quatro frentes. A mudança para a AWS é a mais pesada; segurança e integração são médias; capacitar o time é baixa. Somado, o esforço de absorção é médio.">
+  <p class="kicker">O esforço</p>
   <h2 class="title">Esforço médio, em quatro frentes</h2>
   <div class="body">
     <div class="bars">
@@ -107,31 +118,9 @@
   <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
 </section>
 
-<!-- 7. Alteração -->
-<section class="slide">
-  <p class="kicker">4 · Alteração</p>
-  <h2 class="title">Fácil de mudar; o processo de entrega é o gargalo</h2>
-  <div class="body">
-    <p class="answer">Baixo para quem conhece .NET <span class="chip warn">Baixo a médio</span></p>
-    <div class="cols">
-      <div><h3>Facilita</h3><ul>
-        <li>Regras de negócio no código, não escondidas no banco</li>
-        <li>Testes protegem contra regressões</li>
-        <li>Dívidas conhecidas e priorizadas no backlog</li>
-      </ul></div>
-      <div><h3>Dificulta</h3><ul>
-        <li>3 de cada 25 publicações foram desfeitas</li>
-        <li>Sem homologação nem controle de versões</li>
-        <li>Time Node: cerca do dobro do esforço no início</li>
-      </ul></div>
-    </div>
-  </div>
-  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
-</section>
-
 <!-- 8. Vale a pena -->
-<section class="slide">
-  <p class="kicker">5 · Vale a pena?</p>
+<section class="slide" data-notes="Vale a pena? Sim. Adaptar custa esforço médio; reescrever em Node seria alto e arriscaria perder comportamentos que hoje funcionam. Pelas lentes do Gartner, é um ativo para investir.">
+  <p class="kicker">Vale a pena?</p>
   <h2 class="title">Adaptar exige bem menos esforço que reescrever</h2>
   <div class="body">
     <div class="cols">
@@ -144,11 +133,11 @@
         <p class="note" style="margin-top:5mm">Reescrever em Node significa refazer também as telas e os testes, com risco de regressão.</p>
       </div>
       <div>
-        <h3>Depois de absorvido</h3>
+        <h3>Na visão do Gartner</h3>
         <table class="mini">
-          <tr><td>Sustentação contínua (parte do tempo de uma pessoa)</td><td>Baixo</td></tr>
-          <tr><td>Operação na nuvem (cabe no cluster existente)</td><td>Baixo</td></tr>
-          <tr><td>Integração por eventos (opcional, uma vez)</td><td>Baixo</td></tr>
+          <tr><td>Modelo TIME</td><td>Investir</td></tr>
+          <tr><td>Estratégia em camadas</td><td>Diferenciação</td></tr>
+          <tr><td>Modernização</td><td>Replataformar</td></tr>
         </table>
       </div>
     </div>
@@ -156,9 +145,50 @@
   <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
 </section>
 
-<!-- 9. Riscos e decisão -->
-<section class="slide">
-  <p class="kicker">Decisão</p>
+<!-- 9. O caminho -->
+<section class="slide" data-notes="O caminho tem cinco fases, em sequência e sem datas: o ritmo depende do time. Primeiro preparamos e protegemos os dados ainda onde estão; depois montamos a casa nova, viramos a produção uma única vez, estabilizamos e só então integramos com RH e CRM.">
+  <p class="kicker">O caminho</p>
+  <h2 class="title">Cinco fases, uma única virada</h2>
+  <div class="body">
+    <div class="cards">
+      <div class="card"><div class="n">0</div><p class="q">Preparação</p><p class="a">Contrato, conhecimento, perfis de acesso e auditoria ainda no ambiente atual.</p><span class="chip warn">Médio</span></div>
+      <div class="card"><div class="n">1</div><p class="q">Fundação na AWS</p><p class="a">Esteira, empacotamento e homologação, sem tocar a produção.</p><span class="chip warn">Médio</span></div>
+      <div class="card"><div class="n">2</div><p class="q">Migração e virada</p><p class="a">Pentest, dados para São Paulo e produção na AWS.</p><span class="chip danger">Alto</span></div>
+      <div class="card"><div class="n">3</div><p class="q">Estabilização</p><p class="a">Um ciclo completo de uso; Google Cloud desligado.</p><span class="chip good">Baixo</span></div>
+      <div class="card"><div class="n">4</div><p class="q">Integração</p><p class="a">Pessoas e clientes vindos de RH e CRM.</p><span class="chip warn">Médio</span></div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 10. Como mudar com segurança -->
+<section class="slide" data-notes="Como mudar sem susto: a produção só muda de nuvem uma vez, depois de tudo testado na homologação, e o ambiente antigo fica de reserva até a estabilização. A integração vem por último, para não somar duas mudanças.">
+  <p class="kicker">Como mudar com segurança</p>
+  <h2 class="title">Testar antes, virar uma vez, manter o caminho de volta</h2>
+  <div class="body">
+    <div class="cols">
+      <div><h3>Princípios</h3><ul>
+        <li>Segurança antes da mudança</li>
+        <li>Nada em produção sem passar pela homologação</li>
+        <li>Dados migram uma vez, com conferência</li>
+        <li>Integração só depois de estabilizar</li>
+      </ul></div>
+      <div><h3>Onde roda a produção</h3>
+        <table class="mini">
+          <tr><td>Fases 0 e 1</td><td>Google Cloud</td></tr>
+          <tr><td>Fase 2 (virada)</td><td>AWS, Google em espera</td></tr>
+          <tr><td>Fase 3</td><td>AWS; Google desligado</td></tr>
+          <tr><td>Fase 4</td><td>AWS, integrada</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
+</section>
+
+<!-- 11. Decisão -->
+<section class="slide" data-notes="A recomendação é investir e adaptar, com quatro condições que respondem aos principais riscos. As duas primeiras precisam estar resolvidas na compra.">
+  <p class="kicker">A decisão</p>
   <h2 class="title">Investir e adaptar, com quatro condições</h2>
   <div class="body">
     <div class="cols">
@@ -170,8 +200,8 @@
       </ul></div>
       <div><h3>Condições</h3><ol class="steps">
         <li>Transferência de conhecimento e direito de uso no contrato</li>
-        <li>Permissões, auditoria, pentest e dados no Brasil antes de ampliar o uso</li>
         <li>Duas pessoas do time como donas do produto</li>
+        <li>Permissões, auditoria, pentest e dados no Brasil antes de ampliar o uso</li>
         <li>Congelar o módulo novo até a migração terminar</li>
       </ol></div>
     </div>
@@ -179,10 +209,10 @@
   <img class="foot" src="logo-brq.svg" alt=""><span class="foot-text">Diagnóstico px-operations</span>
 </section>
 
-<!-- 10. Base -->
-<section class="slide dark">
-  <p class="kicker">Base do diagnóstico</p>
-  <h2 class="title">32 data requests: código real, demais respostas simuladas</h2>
+<!-- 12. Próximos passos e base -->
+<section class="slide dark" data-notes="Para fechar: este é um cenário de teste, com parte das respostas simulada. Para a versão definitiva precisamos das respostas reais do fornecedor, dos nossos padrões obrigatórios, do perfil do time e dos termos do contrato. O detalhe técnico está no relatório técnico; a decisão e as fases, no relatório executivo e de transição.">
+  <p class="kicker">Próximos passos</p>
+  <h2 class="title">Do cenário de teste à versão definitiva</h2>
   <div class="body">
     <div class="stack">
       <div style="width:40.6%;background:#7f2ec9">13 · Repositório</div>
@@ -190,8 +220,8 @@
       <div style="width:31.3%;background:#ee7c38">10 · Mock</div>
       <div style="width:3.1%;background:#626262">1</div>
     </div>
-    <p class="note" style="color:#b8b8b8">Cenário de teste para calibrar o método. O item restante (padrões de tecnologia) foi informado pelo adquirente. Com o retorno real do fornecedor, os números de esforço serão revistos.</p>
-    <p style="font-size:12pt;margin-top:8mm;color:#fff">Para a versão definitiva: ADRs e padrões obrigatórios, tamanho e perfil real do time, contrato de aquisição e confirmação das premissas de nuvem.</p>
+    <p class="note" style="color:#b8b8b8">Origem das respostas aos 32 data requests. O item restante (padrões de tecnologia) foi informado pelo adquirente.</p>
+    <p style="font-size:13pt;margin-top:8mm;color:#fff;line-height:1.5">Falta: respostas reais do fornecedor, padrões obrigatórios da casa, perfil do time que recebe e termos do contrato. Detalhes no relatório técnico e no relatório executivo e de transição.</p>
   </div>
   <img class="foot" src="logo-brq.svg" alt="" style="filter:invert(1)"><span class="foot-text">Diagnóstico px-operations</span>
 </section>
